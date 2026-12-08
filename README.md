@@ -5,6 +5,12 @@ mutated. This is its compiler, which turns a whole program into native
 code for AArch64 (macOS on Apple Silicon, and Linux) or x86-64, linked
 with a small actor runtime in C and assembly.
 
+Claude, an AI agent, wrote nearly all of slight to my design: it
+proposes and builds, I decide, and
+[`docs/DECISIONS.md`](docs/DECISIONS.md) records who decided each thing
+and why. That way of working became
+[esoteric-language-workbench](https://github.com/stevan/esoteric-language-workbench).
+
 A slight program is processes sending each other messages. `fork`
 starts a process, `send` copies a value into its mailbox, `recv` takes
 the next message, and `join` waits for the value a process ends with.
@@ -31,18 +37,24 @@ process it happens in.
 
 This prints `3`: the value of the program's last form.
 
-One rule keeps the runtime small: `recv` can go only where a tail call
-could, and a function that can reach one can only be tail-called. The
-compiler splits a function at each `recv`, so every wait is the whole
-body of a function of its own, and a process waiting for a message has
-nothing on its stack. It's just a function, its arguments and a mailbox;
-it gives its stack back while it waits. A heap is collected then, or at
-any function's entry, once it has grown enough.
+Each process runs on a native stack of its own, so `recv` can go
+anywhere: in a helper, in a lambda, in the middle of a body. A process
+that waits keeps its frames, but once many are waiting, its frames are
+copied off to a buffer of their own and its stack is reused (D292). A
+process's heap is collected at a function's entry once it has grown
+enough, and when the process waits.
 
 The compiler is TypeScript, run directly by Node, and is written to be
-ported to slight later. The runtime schedules processes on one core, with
-preemption, per-process heaps, timers, and devices for the terminal,
-files and TCP sockets.
+ported to slight later. The runtime schedules processes on each core it
+is given, as islands: a single-threaded scheduler per core, with
+messages between them (D256). It has preemption, per-process heaps,
+timers, and devices for the terminal, files and TCP sockets.
+
+slight's language began in [ts-slight](https://github.com/stevan/ts-slight),
+an interpreter I wrote mostly by hand, and took ideas from its
+successor, [ts-cpi](https://github.com/stevan/ts-cpi);
+[`docs/BACKGROUND.md`](docs/BACKGROUND.md) has the whole lineage. The
+name is from the compiler's first target; it compiles to x86-64 too.
 
 ## Building and testing
 
@@ -70,25 +82,27 @@ the toolchain, the layout of the source, and the commands.
 
 ## Status
 
-Steps 0 to 11 of the plan are done. The whole language in
-[`docs/LANGUAGE.md`](docs/LANGUAGE.md) compiles and runs: integers,
-floats, strings (bytes, with builtins that count UTF-8 characters too),
-symbols, lists, closures, a prelude in slight, and processes (`fork`,
-`send`, `recv`, `join`, `monitor`, `kill`, `raise`, preemption, faults
-that end just their process), with a copying collector per process.
-Timers, the terminal, files and TCP sockets work, and so do includes and
-the program's arguments. Every test passes on both targets, on Linux and
-on macOS. A million processes passing a message down a chain take a few
-seconds.
+Steps 0 to 14 of the plan are done, but for C libraries (12c). The whole
+language in [`docs/LANGUAGE.md`](docs/LANGUAGE.md) compiles and runs:
+integers, floats, strings (bytes, with builtins that count UTF-8
+characters too), symbols, keywords, lists, tuples, arrays, maps,
+closures, `match`, a prelude in slight, and processes (`fork`, `send`,
+`recv`, `join`, `monitor`, `kill`, `raise`, preemption, faults that end
+just their process), with a copying collector per process. Timers, the
+terminal, files, TCP sockets, JSON and HTTP (a server and a client
+written in slight) work, and so do includes and the program's
+arguments. Every test passes on both targets, on Linux and on macOS.
 
-Steps 12 to 14 are done too, but for C libraries and TLS: reading a
-device in chunks, by length, and as JSON, s-expressions or source; JSON
-and s-expressions in C; `recv` anywhere a tail call could go; and HTTP,
-a server and a client written in slight on top of TCP. Step 15, agents,
-has begun with a local model over plain HTTP: a reply's body streamed
-to its caller as messages, and an agent that holds a conversation with
-ollama (`examples/chat.slight`). Next is `:exec`, for tools, then TLS
-when a hosted model is wanted. Self-hosting waits until the language
+A program can run on several cores (D256), and a run can be recorded
+and replayed exactly (D168 to D170). There is a type checker that, by
+default, warns only about what will fault (D247), modules (D248), and a
+second, C-style syntax, `.sly` (D246). Agents (step 15) are built as
+far as the plan goes: an agent that holds a conversation with a local
+model through ollama (`examples/chat.slight`), and a team of them
+(`examples/team-agents.slight`). A million processes waiting at once,
+or passing a message down a chain, take under a second.
+
+What comes next is not decided. Self-hosting waits until the language
 settles.
 
 ## Documents
