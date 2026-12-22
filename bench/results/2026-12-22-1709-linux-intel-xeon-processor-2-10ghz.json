@@ -1,0 +1,3673 @@
+{
+    "date": "2026-12-22T17:09:05",
+    "machine": {
+        "os": "Linux 6.18.44-fc-v5701",
+        "arch": "x86_64",
+        "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+        "cores": 4,
+        "memory": 16868507648
+    },
+    "versions": {
+        "slight": "848c38c, its runtime built by Ubuntu clang version 18.1.3 (1ubuntu1)",
+        "slight-arrays": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+        "slight-mc": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+        "rs-slight": "54ecf43, built by rustc 1.97.0 (2d8144b78 2026-07-07)",
+        "c": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "go": "go version go1.27.5 linux/amd64",
+        "erlang": "OTP 25, erts 13.2.2.5",
+        "node": "v22.24.0",
+        "perl": "perl v5.38.2",
+        "python": "Python 3.13.18, SimPy 4.1.2",
+        "chez": "Chez Scheme 9.5.8",
+        "rust": "rustc 1.97.0 (2d8144b78 2026-07-07), tokio 1.54.0",
+        "gambit": "Gambit v4.9.3",
+        "racket": "Racket v8.10 [cs]",
+        "racket-mc": "Racket v8.10 [cs]"
+    },
+    "args": {
+        "quick": false,
+        "runs": 3,
+        "budget": 60
+    },
+    "builds": {
+        "rs-slight, the interpreter": {
+            "seconds": 0.119,
+            "bytes": 1127224
+        },
+        "c/startup": {
+            "seconds": 0.055,
+            "bytes": 15960
+        },
+        "chez/startup": {
+            "seconds": 0.091,
+            "bytes": 1312
+        },
+        "erlang/startup": {
+            "seconds": 0.313,
+            "bytes": 740
+        },
+        "gambit/startup": {
+            "seconds": 0.51,
+            "bytes": 56520
+        },
+        "go/startup": {
+            "seconds": 0.07,
+            "bytes": 2342393
+        },
+        "racket/startup": {
+            "seconds": 1.379,
+            "bytes": 1986955
+        },
+        "rust/startup": {
+            "seconds": 0.071,
+            "bytes": 744016
+        },
+        "slight/startup": {
+            "seconds": 0.485,
+            "bytes": 2875152
+        },
+        "c/fib": {
+            "seconds": 0.093,
+            "bytes": 16040
+        },
+        "chez/fib": {
+            "seconds": 0.08,
+            "bytes": 2109
+        },
+        "erlang/fib": {
+            "seconds": 0.275,
+            "bytes": 900
+        },
+        "go/fib": {
+            "seconds": 0.064,
+            "bytes": 2353014
+        },
+        "slight/fib": {
+            "seconds": 0.461,
+            "bytes": 2877672
+        },
+        "c/tak": {
+            "seconds": 0.063,
+            "bytes": 16040
+        },
+        "chez/tak": {
+            "seconds": 0.081,
+            "bytes": 2542
+        },
+        "erlang/tak": {
+            "seconds": 0.287,
+            "bytes": 988
+        },
+        "go/tak": {
+            "seconds": 0.055,
+            "bytes": 2353134
+        },
+        "slight/tak": {
+            "seconds": 0.462,
+            "bytes": 2886976
+        },
+        "c/binary-trees": {
+            "seconds": 0.155,
+            "bytes": 20288
+        },
+        "chez/binary-trees": {
+            "seconds": 0.067,
+            "bytes": 4111
+        },
+        "erlang/binary-trees": {
+            "seconds": 0.262,
+            "bytes": 1464
+        },
+        "go/binary-trees": {
+            "seconds": 0.055,
+            "bytes": 2353234
+        },
+        "slight/binary-trees": {
+            "seconds": 0.497,
+            "bytes": 2894760
+        },
+        "c/nqueens": {
+            "seconds": 0.097,
+            "bytes": 16144
+        },
+        "chez/nqueens": {
+            "seconds": 0.076,
+            "bytes": 3431
+        },
+        "erlang/nqueens": {
+            "seconds": 0.293,
+            "bytes": 1204
+        },
+        "go/nqueens": {
+            "seconds": 0.062,
+            "bytes": 2353590
+        },
+        "slight/nqueens": {
+            "seconds": 0.497,
+            "bytes": 2889552
+        },
+        "c/deriv": {
+            "seconds": 0.158,
+            "bytes": 17184
+        },
+        "chez/deriv": {
+            "seconds": 0.091,
+            "bytes": 4401
+        },
+        "erlang/deriv": {
+            "seconds": 0.236,
+            "bytes": 1584
+        },
+        "go/deriv": {
+            "seconds": 0.052,
+            "bytes": 2363648
+        },
+        "slight/deriv": {
+            "seconds": 0.477,
+            "bytes": 2892496
+        },
+        "c/n-body": {
+            "seconds": 0.107,
+            "bytes": 16368
+        },
+        "chez/n-body": {
+            "seconds": 0.093,
+            "bytes": 11007
+        },
+        "erlang/n-body": {
+            "seconds": 0.32,
+            "bytes": 3824
+        },
+        "go/n-body": {
+            "seconds": 0.06,
+            "bytes": 2355163
+        },
+        "slight/n-body": {
+            "seconds": 1.5,
+            "bytes": 2987776
+        },
+        "c/spectral-norm": {
+            "seconds": 0.136,
+            "bytes": 16168
+        },
+        "chez/spectral-norm": {
+            "seconds": 0.093,
+            "bytes": 5384
+        },
+        "erlang/spectral-norm": {
+            "seconds": 0.291,
+            "bytes": 2220
+        },
+        "go/spectral-norm": {
+            "seconds": 0.057,
+            "bytes": 2372051
+        },
+        "slight/spectral-norm": {
+            "seconds": 0.476,
+            "bytes": 2908272
+        },
+        "slight-arrays/spectral-norm": {
+            "seconds": 0.435,
+            "bytes": 2899016
+        },
+        "erlang/ping-pong": {
+            "seconds": 0.275,
+            "bytes": 1192
+        },
+        "gambit/ping-pong": {
+            "seconds": 0.677,
+            "bytes": 69064
+        },
+        "go/ping-pong": {
+            "seconds": 0.053,
+            "bytes": 2353183
+        },
+        "racket/ping-pong": {
+            "seconds": 4.273,
+            "bytes": 9142264
+        },
+        "rust/ping-pong": {
+            "seconds": 0.069,
+            "bytes": 826504
+        },
+        "slight/ping-pong": {
+            "seconds": 0.435,
+            "bytes": 2887288
+        },
+        "erlang/payload": {
+            "seconds": 0.234,
+            "bytes": 1268
+        },
+        "gambit/payload": {
+            "seconds": 0.84,
+            "bytes": 75304
+        },
+        "go/payload": {
+            "seconds": 0.051,
+            "bytes": 2353959
+        },
+        "racket/payload": {
+            "seconds": 3.88,
+            "bytes": 9142514
+        },
+        "rust/payload": {
+            "seconds": 0.057,
+            "bytes": 831440
+        },
+        "slight/payload": {
+            "seconds": 0.452,
+            "bytes": 2887568
+        },
+        "erlang/thread-ring": {
+            "seconds": 0.264,
+            "bytes": 1560
+        },
+        "gambit/thread-ring": {
+            "seconds": 0.699,
+            "bytes": 71936
+        },
+        "go/thread-ring": {
+            "seconds": 0.056,
+            "bytes": 2353707
+        },
+        "racket/thread-ring": {
+            "seconds": 4.121,
+            "bytes": 9144149
+        },
+        "rust/thread-ring": {
+            "seconds": 0.071,
+            "bytes": 845496
+        },
+        "slight/thread-ring": {
+            "seconds": 0.456,
+            "bytes": 2888544
+        },
+        "erlang/fan-in": {
+            "seconds": 0.288,
+            "bytes": 1464
+        },
+        "gambit/fan-in": {
+            "seconds": 1.094,
+            "bytes": 82648
+        },
+        "go/fan-in": {
+            "seconds": 0.057,
+            "bytes": 2353335
+        },
+        "racket/fan-in": {
+            "seconds": 1.442,
+            "bytes": 1989374
+        },
+        "rust/fan-in": {
+            "seconds": 0.074,
+            "bytes": 823800
+        },
+        "slight/fan-in": {
+            "seconds": 0.484,
+            "bytes": 2888624
+        },
+        "erlang/spawn": {
+            "seconds": 0.259,
+            "bytes": 1260
+        },
+        "gambit/spawn": {
+            "seconds": 0.729,
+            "bytes": 75648
+        },
+        "go/spawn": {
+            "seconds": 0.059,
+            "bytes": 2353471
+        },
+        "racket/spawn": {
+            "seconds": 1.426,
+            "bytes": 1988718
+        },
+        "rust/spawn": {
+            "seconds": 0.068,
+            "bytes": 823872
+        },
+        "slight/spawn": {
+            "seconds": 0.453,
+            "bytes": 2888064
+        },
+        "erlang/idle-memory": {
+            "seconds": 0.244,
+            "bytes": 1288
+        },
+        "gambit/idle-memory": {
+            "seconds": 0.865,
+            "bytes": 79344
+        },
+        "go/idle-memory": {
+            "seconds": 0.059,
+            "bytes": 2353293
+        },
+        "racket/idle-memory": {
+            "seconds": 4.671,
+            "bytes": 9143453
+        },
+        "rust/idle-memory": {
+            "seconds": 0.087,
+            "bytes": 864808
+        },
+        "slight/idle-memory": {
+            "seconds": 0.447,
+            "bytes": 2889320
+        },
+        "erlang/parallel-fib": {
+            "seconds": 0.305,
+            "bytes": 1404
+        },
+        "gambit/parallel-fib": {
+            "seconds": 0.969,
+            "bytes": 81712
+        },
+        "go/parallel-fib": {
+            "seconds": 0.055,
+            "bytes": 2353406
+        },
+        "racket/parallel-fib": {
+            "seconds": 1.359,
+            "bytes": 1989495
+        },
+        "rust/parallel-fib": {
+            "seconds": 0.075,
+            "bytes": 827128
+        },
+        "slight/parallel-fib": {
+            "seconds": 0.511,
+            "bytes": 2887368
+        },
+        "erlang/latency": {
+            "seconds": 0.319,
+            "bytes": 3728
+        },
+        "gambit/latency": {
+            "seconds": 2.482,
+            "bytes": 159096
+        },
+        "go/latency": {
+            "seconds": 0.056,
+            "bytes": 2420752
+        },
+        "racket/latency": {
+            "seconds": 4.102,
+            "bytes": 9150783
+        },
+        "rust/latency": {
+            "seconds": 0.065,
+            "bytes": 939464
+        },
+        "slight/latency": {
+            "seconds": 0.478,
+            "bytes": 2924304
+        },
+        "c/bank": {
+            "seconds": 0.108,
+            "bytes": 16176
+        },
+        "slight/bank": {
+            "seconds": 0.443,
+            "bytes": 2906656
+        }
+    },
+    "results": {
+        "startup": {
+            "size": "0",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.002117,
+                            "cpu": 0.001913,
+                            "rss": 1482752
+                        },
+                        {
+                            "wall": 0.001924,
+                            "cpu": 0.001688,
+                            "rss": 1482752
+                        },
+                        {
+                            "wall": 0.002185,
+                            "cpu": 0.001969,
+                            "rss": 1482752
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.004985,
+                            "cpu": 0.004798,
+                            "rss": 3747840
+                        },
+                        {
+                            "wall": 0.004479,
+                            "cpu": 0.00431,
+                            "rss": 3743744
+                        },
+                        {
+                            "wall": 0.004659,
+                            "cpu": 0.004437,
+                            "rss": 3784704
+                        }
+                    ]
+                },
+                "c": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.001426,
+                            "cpu": 0.001198,
+                            "rss": 1409024
+                        },
+                        {
+                            "wall": 0.001317,
+                            "cpu": 0.001164,
+                            "rss": 1409024
+                        },
+                        {
+                            "wall": 0.001479,
+                            "cpu": 0.001281,
+                            "rss": 1409024
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.002054,
+                            "cpu": 0.00197,
+                            "rss": 1900544
+                        },
+                        {
+                            "wall": 0.002654,
+                            "cpu": 0.002633,
+                            "rss": 1900544
+                        },
+                        {
+                            "wall": 0.002841,
+                            "cpu": 0.002783,
+                            "rss": 1900544
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.181403,
+                            "cpu": 0.20148,
+                            "rss": 36499456
+                        },
+                        {
+                            "wall": 0.155633,
+                            "cpu": 0.177404,
+                            "rss": 36675584
+                        },
+                        {
+                            "wall": 0.195633,
+                            "cpu": 0.218527,
+                            "rss": 36429824
+                        }
+                    ]
+                },
+                "node": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.041414,
+                            "cpu": 0.040342,
+                            "rss": 39690240
+                        },
+                        {
+                            "wall": 0.035783,
+                            "cpu": 0.035968,
+                            "rss": 39682048
+                        },
+                        {
+                            "wall": 0.033737,
+                            "cpu": 0.034237,
+                            "rss": 39723008
+                        }
+                    ]
+                },
+                "perl": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.002512,
+                            "cpu": 0.002401,
+                            "rss": 5234688
+                        },
+                        {
+                            "wall": 0.002848,
+                            "cpu": 0.002665,
+                            "rss": 5361664
+                        },
+                        {
+                            "wall": 0.002742,
+                            "cpu": 0.002545,
+                            "rss": 5255168
+                        }
+                    ]
+                },
+                "python": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.02032,
+                            "cpu": 0.020047,
+                            "rss": 11739136
+                        },
+                        {
+                            "wall": 0.018168,
+                            "cpu": 0.015562,
+                            "rss": 11632640
+                        },
+                        {
+                            "wall": 0.015842,
+                            "cpu": 0.015565,
+                            "rss": 11616256
+                        }
+                    ]
+                },
+                "chez": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.065424,
+                            "cpu": 0.064735,
+                            "rss": 50647040
+                        },
+                        {
+                            "wall": 0.069339,
+                            "cpu": 0.06767,
+                            "rss": 50692096
+                        },
+                        {
+                            "wall": 0.075963,
+                            "cpu": 0.074286,
+                            "rss": 50659328
+                        }
+                    ]
+                },
+                "rust": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.002111,
+                            "cpu": 0.001921,
+                            "rss": 2830336
+                        },
+                        {
+                            "wall": 0.002017,
+                            "cpu": 0.001898,
+                            "rss": 2867200
+                        },
+                        {
+                            "wall": 0.00191,
+                            "cpu": 0.001704,
+                            "rss": 2826240
+                        }
+                    ]
+                },
+                "gambit": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.007745,
+                            "cpu": 0.007562,
+                            "rss": 10989568
+                        },
+                        {
+                            "wall": 0.011259,
+                            "cpu": 0.011075,
+                            "rss": 11014144
+                        },
+                        {
+                            "wall": 0.010175,
+                            "cpu": 0.010019,
+                            "rss": 10981376
+                        }
+                    ]
+                },
+                "racket": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.154671,
+                            "cpu": 0.151247,
+                            "rss": 68395008
+                        },
+                        {
+                            "wall": 0.125806,
+                            "cpu": 0.125252,
+                            "rss": 68366336
+                        },
+                        {
+                            "wall": 0.15606,
+                            "cpu": 0.155086,
+                            "rss": 68300800
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "0"
+            ]
+        },
+        "fib": {
+            "size": "38",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.32367,
+                            "cpu": 0.319012,
+                            "rss": 1486848
+                        },
+                        {
+                            "wall": 0.2819,
+                            "cpu": 0.280541,
+                            "rss": 1486848
+                        },
+                        {
+                            "wall": 0.36907,
+                            "cpu": 0.368807,
+                            "rss": 1486848
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 60.119222,
+                            "cpu": 60.039149,
+                            "rss": 3776512
+                        },
+                        {
+                            "wall": 41.598739,
+                            "cpu": 41.376863,
+                            "rss": 3870720
+                        },
+                        {
+                            "wall": 54.696683,
+                            "cpu": 54.410123,
+                            "rss": 3780608
+                        }
+                    ]
+                },
+                "c": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.112007,
+                            "cpu": 0.111583,
+                            "rss": 1732608
+                        },
+                        {
+                            "wall": 0.067121,
+                            "cpu": 0.066905,
+                            "rss": 1732608
+                        },
+                        {
+                            "wall": 0.092895,
+                            "cpu": 0.091129,
+                            "rss": 1732608
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.22907,
+                            "cpu": 0.228991,
+                            "rss": 1908736
+                        },
+                        {
+                            "wall": 0.194204,
+                            "cpu": 0.193623,
+                            "rss": 1908736
+                        },
+                        {
+                            "wall": 0.213541,
+                            "cpu": 0.207161,
+                            "rss": 1908736
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.694348,
+                            "cpu": 0.710997,
+                            "rss": 36528128
+                        },
+                        {
+                            "wall": 0.647898,
+                            "cpu": 0.665368,
+                            "rss": 36646912
+                        },
+                        {
+                            "wall": 0.717902,
+                            "cpu": 0.722314,
+                            "rss": 36429824
+                        }
+                    ]
+                },
+                "node": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.62395,
+                            "cpu": 0.625649,
+                            "rss": 42737664
+                        },
+                        {
+                            "wall": 0.758481,
+                            "cpu": 0.759444,
+                            "rss": 42762240
+                        },
+                        {
+                            "wall": 0.604925,
+                            "cpu": 0.601085,
+                            "rss": 42856448
+                        }
+                    ]
+                },
+                "perl": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 17.803624,
+                            "cpu": 17.744692,
+                            "rss": 6090752
+                        },
+                        {
+                            "wall": 17.459843,
+                            "cpu": 17.404056,
+                            "rss": 6131712
+                        },
+                        {
+                            "wall": 17.753805,
+                            "cpu": 17.577442,
+                            "rss": 6094848
+                        }
+                    ]
+                },
+                "python": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 5.412588,
+                            "cpu": 5.36902,
+                            "rss": 11776000
+                        },
+                        {
+                            "wall": 4.301866,
+                            "cpu": 4.276122,
+                            "rss": 11792384
+                        },
+                        {
+                            "wall": 6.204055,
+                            "cpu": 6.180849,
+                            "rss": 11739136
+                        }
+                    ]
+                },
+                "chez": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.334496,
+                            "cpu": 0.333902,
+                            "rss": 50663424
+                        },
+                        {
+                            "wall": 0.351528,
+                            "cpu": 0.350734,
+                            "rss": 50700288
+                        },
+                        {
+                            "wall": 0.306592,
+                            "cpu": 0.303588,
+                            "rss": 50679808
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "39088169"
+            ]
+        },
+        "tak": {
+            "size": "10",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.373863,
+                            "cpu": 0.372615,
+                            "rss": 1495040
+                        },
+                        {
+                            "wall": 0.326436,
+                            "cpu": 0.31998,
+                            "rss": 1495040
+                        },
+                        {
+                            "wall": 0.282985,
+                            "cpu": 0.28011,
+                            "rss": 1495040
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 42.657445,
+                            "cpu": 42.597453,
+                            "rss": 3817472
+                        },
+                        {
+                            "wall": 31.050096,
+                            "cpu": 30.894008,
+                            "rss": 3727360
+                        },
+                        {
+                            "wall": 40.112263,
+                            "cpu": 39.975619,
+                            "rss": 3743744
+                        }
+                    ]
+                },
+                "c": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.152612,
+                            "cpu": 0.15238,
+                            "rss": 1732608
+                        },
+                        {
+                            "wall": 0.130841,
+                            "cpu": 0.129601,
+                            "rss": 1732608
+                        },
+                        {
+                            "wall": 0.1935,
+                            "cpu": 0.193023,
+                            "rss": 1732608
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.155701,
+                            "cpu": 0.156976,
+                            "rss": 1974272
+                        },
+                        {
+                            "wall": 0.167487,
+                            "cpu": 0.162363,
+                            "rss": 1974272
+                        },
+                        {
+                            "wall": 0.161471,
+                            "cpu": 0.161335,
+                            "rss": 1974272
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.554259,
+                            "cpu": 0.570821,
+                            "rss": 36679680
+                        },
+                        {
+                            "wall": 0.47742,
+                            "cpu": 0.494706,
+                            "rss": 36761600
+                        },
+                        {
+                            "wall": 0.557519,
+                            "cpu": 0.570914,
+                            "rss": 36335616
+                        }
+                    ]
+                },
+                "node": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.517444,
+                            "cpu": 0.518076,
+                            "rss": 42754048
+                        },
+                        {
+                            "wall": 0.362623,
+                            "cpu": 0.362544,
+                            "rss": 42672128
+                        },
+                        {
+                            "wall": 0.423245,
+                            "cpu": 0.423188,
+                            "rss": 42864640
+                        }
+                    ]
+                },
+                "perl": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 25.101808,
+                            "cpu": 25.045674,
+                            "rss": 6086656
+                        },
+                        {
+                            "wall": 20.309944,
+                            "cpu": 20.172239,
+                            "rss": 5902336
+                        },
+                        {
+                            "wall": 23.711839,
+                            "cpu": 23.524314,
+                            "rss": 5902336
+                        }
+                    ]
+                },
+                "python": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 5.045594,
+                            "cpu": 5.039119,
+                            "rss": 11821056
+                        },
+                        {
+                            "wall": 5.011194,
+                            "cpu": 5.008642,
+                            "rss": 11784192
+                        },
+                        {
+                            "wall": 5.154439,
+                            "cpu": 5.122664,
+                            "rss": 11800576
+                        }
+                    ]
+                },
+                "chez": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.233186,
+                            "cpu": 0.231069,
+                            "rss": 50630656
+                        },
+                        {
+                            "wall": 0.298622,
+                            "cpu": 0.295274,
+                            "rss": 50700288
+                        },
+                        {
+                            "wall": 0.323011,
+                            "cpu": 0.279433,
+                            "rss": 50683904
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "11"
+            ]
+        },
+        "binary-trees": {
+            "size": "18",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 2.103021,
+                            "cpu": 2.094767,
+                            "rss": 102092800
+                        },
+                        {
+                            "wall": 2.157166,
+                            "cpu": 2.149568,
+                            "rss": 102080512
+                        },
+                        {
+                            "wall": 2.19127,
+                            "cpu": 2.175046,
+                            "rss": 102088704
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 66.030828,
+                            "cpu": 65.809,
+                            "rss": 19861504
+                        },
+                        {
+                            "wall": 65.745148,
+                            "cpu": 65.488895,
+                            "rss": 19832832
+                        },
+                        {
+                            "wall": 83.07057,
+                            "cpu": 82.74657,
+                            "rss": 19906560
+                        }
+                    ]
+                },
+                "c": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.415708,
+                            "cpu": 1.399428,
+                            "rss": 35287040
+                        },
+                        {
+                            "wall": 1.468672,
+                            "cpu": 1.456103,
+                            "rss": 35291136
+                        },
+                        {
+                            "wall": 1.595457,
+                            "cpu": 1.57774,
+                            "rss": 35287040
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 2.590109,
+                            "cpu": 2.598887,
+                            "rss": 49135616
+                        },
+                        {
+                            "wall": 3.207633,
+                            "cpu": 3.211902,
+                            "rss": 53215232
+                        },
+                        {
+                            "wall": 3.409791,
+                            "cpu": 3.354413,
+                            "rss": 42364928
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.877094,
+                            "cpu": 0.90421,
+                            "rss": 161529856
+                        },
+                        {
+                            "wall": 1.048998,
+                            "cpu": 1.056718,
+                            "rss": 161349632
+                        },
+                        {
+                            "wall": 1.051183,
+                            "cpu": 1.071445,
+                            "rss": 161185792
+                        }
+                    ]
+                },
+                "node": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.683677,
+                            "cpu": 2.678735,
+                            "rss": 267677696
+                        },
+                        {
+                            "wall": 1.839916,
+                            "cpu": 2.824406,
+                            "rss": 288628736
+                        },
+                        {
+                            "wall": 2.017983,
+                            "cpu": 3.042377,
+                            "rss": 268935168
+                        }
+                    ]
+                },
+                "perl": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 26.086431,
+                            "cpu": 26.006806,
+                            "rss": 158105600
+                        },
+                        {
+                            "wall": 37.501462,
+                            "cpu": 37.386697,
+                            "rss": 158154752
+                        },
+                        {
+                            "wall": 38.637426,
+                            "cpu": 38.378549,
+                            "rss": 158064640
+                        }
+                    ]
+                },
+                "python": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 6.482237,
+                            "cpu": 6.46048,
+                            "rss": 45457408
+                        },
+                        {
+                            "wall": 9.079845,
+                            "cpu": 9.010159,
+                            "rss": 45518848
+                        },
+                        {
+                            "wall": 8.002074,
+                            "cpu": 7.978459,
+                            "rss": 45453312
+                        }
+                    ]
+                },
+                "chez": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.644052,
+                            "cpu": 0.643556,
+                            "rss": 62255104
+                        },
+                        {
+                            "wall": 0.713897,
+                            "cpu": 0.688665,
+                            "rss": 62382080
+                        },
+                        {
+                            "wall": 0.590564,
+                            "cpu": 0.586939,
+                            "rss": 62181376
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "1048575",
+                "8126464",
+                "8323072",
+                "8372224",
+                "8384512",
+                "8387584",
+                "8388352",
+                "8388544",
+                "8388592",
+                "524287"
+            ]
+        },
+        "nqueens": {
+            "size": "13",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.690343,
+                            "cpu": 0.683314,
+                            "rss": 3592192
+                        },
+                        {
+                            "wall": 0.826097,
+                            "cpu": 0.806264,
+                            "rss": 3592192
+                        },
+                        {
+                            "wall": 0.702605,
+                            "cpu": 0.699498,
+                            "rss": 3592192
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 95.271987,
+                            "cpu": 94.963059,
+                            "rss": 3776512
+                        },
+                        {
+                            "wall": 109.815251,
+                            "cpu": 108.830224,
+                            "rss": 3813376
+                        },
+                        {
+                            "wall": 105.203666,
+                            "cpu": 104.639558,
+                            "rss": 3690496
+                        }
+                    ]
+                },
+                "c": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.479195,
+                            "cpu": 0.478786,
+                            "rss": 1732608
+                        },
+                        {
+                            "wall": 0.498371,
+                            "cpu": 0.494595,
+                            "rss": 1728512
+                        },
+                        {
+                            "wall": 0.510373,
+                            "cpu": 0.499053,
+                            "rss": 1732608
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.231219,
+                            "cpu": 1.21689,
+                            "rss": 7426048
+                        },
+                        {
+                            "wall": 1.539043,
+                            "cpu": 1.548092,
+                            "rss": 7008256
+                        },
+                        {
+                            "wall": 1.224352,
+                            "cpu": 1.199147,
+                            "rss": 7684096
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.090954,
+                            "cpu": 1.097108,
+                            "rss": 36036608
+                        },
+                        {
+                            "wall": 1.246022,
+                            "cpu": 1.243332,
+                            "rss": 35995648
+                        },
+                        {
+                            "wall": 1.1136,
+                            "cpu": 1.121914,
+                            "rss": 36102144
+                        }
+                    ]
+                },
+                "node": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 4.268606,
+                            "cpu": 4.279449,
+                            "rss": 61235200
+                        },
+                        {
+                            "wall": 4.266971,
+                            "cpu": 4.247985,
+                            "rss": 61022208
+                        },
+                        {
+                            "wall": 3.960296,
+                            "cpu": 3.978905,
+                            "rss": 60928000
+                        }
+                    ]
+                },
+                "perl": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 22.054287,
+                            "cpu": 21.885425,
+                            "rss": 6086656
+                        },
+                        {
+                            "wall": 24.951752,
+                            "cpu": 24.731391,
+                            "rss": 6221824
+                        },
+                        {
+                            "wall": 24.460692,
+                            "cpu": 24.267251,
+                            "rss": 6070272
+                        }
+                    ]
+                },
+                "python": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 8.430429,
+                            "cpu": 8.353873,
+                            "rss": 12025856
+                        },
+                        {
+                            "wall": 10.199052,
+                            "cpu": 10.048855,
+                            "rss": 11886592
+                        },
+                        {
+                            "wall": 9.752027,
+                            "cpu": 9.701138,
+                            "rss": 11964416
+                        }
+                    ]
+                },
+                "chez": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.664838,
+                            "cpu": 0.655572,
+                            "rss": 50712576
+                        },
+                        {
+                            "wall": 0.874894,
+                            "cpu": 0.861556,
+                            "rss": 50630656
+                        },
+                        {
+                            "wall": 0.792071,
+                            "cpu": 0.791018,
+                            "rss": 50733056
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "73712"
+            ]
+        },
+        "deriv": {
+            "size": "2000000",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.87459,
+                            "cpu": 0.873838,
+                            "rss": 3592192
+                        },
+                        {
+                            "wall": 0.589849,
+                            "cpu": 0.58132,
+                            "rss": 3592192
+                        },
+                        {
+                            "wall": 0.654008,
+                            "cpu": 0.651382,
+                            "rss": 3592192
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 37.709766,
+                            "cpu": 37.640442,
+                            "rss": 3784704
+                        },
+                        {
+                            "wall": 41.969632,
+                            "cpu": 41.709828,
+                            "rss": 3678208
+                        },
+                        {
+                            "wall": 39.80047,
+                            "cpu": 39.494801,
+                            "rss": 3784704
+                        }
+                    ]
+                },
+                "c": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.26547,
+                            "cpu": 0.265131,
+                            "rss": 1732608
+                        },
+                        {
+                            "wall": 0.245356,
+                            "cpu": 0.244707,
+                            "rss": 1732608
+                        },
+                        {
+                            "wall": 0.229931,
+                            "cpu": 0.217958,
+                            "rss": 1732608
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 2.479148,
+                            "cpu": 2.478017,
+                            "rss": 8019968
+                        },
+                        {
+                            "wall": 2.779731,
+                            "cpu": 2.737277,
+                            "rss": 7667712
+                        },
+                        {
+                            "wall": 1.935585,
+                            "cpu": 1.938489,
+                            "rss": 7860224
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.387428,
+                            "cpu": 0.405838,
+                            "rss": 36364288
+                        },
+                        {
+                            "wall": 0.515179,
+                            "cpu": 0.534679,
+                            "rss": 36450304
+                        },
+                        {
+                            "wall": 0.536434,
+                            "cpu": 0.549505,
+                            "rss": 36392960
+                        }
+                    ]
+                },
+                "node": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.835077,
+                            "cpu": 0.888634,
+                            "rss": 53551104
+                        },
+                        {
+                            "wall": 1.169965,
+                            "cpu": 1.205167,
+                            "rss": 55619584
+                        },
+                        {
+                            "wall": 1.151269,
+                            "cpu": 1.179829,
+                            "rss": 54489088
+                        }
+                    ]
+                },
+                "perl": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 11.339158,
+                            "cpu": 11.306694,
+                            "rss": 6234112
+                        },
+                        {
+                            "wall": 15.465195,
+                            "cpu": 15.311249,
+                            "rss": 6148096
+                        },
+                        {
+                            "wall": 15.835504,
+                            "cpu": 15.8039,
+                            "rss": 6230016
+                        }
+                    ]
+                },
+                "python": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 4.506453,
+                            "cpu": 4.477482,
+                            "rss": 11972608
+                        },
+                        {
+                            "wall": 4.841278,
+                            "cpu": 4.80691,
+                            "rss": 12001280
+                        },
+                        {
+                            "wall": 4.489111,
+                            "cpu": 4.470194,
+                            "rss": 11862016
+                        }
+                    ]
+                },
+                "chez": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.286513,
+                            "cpu": 0.284494,
+                            "rss": 50679808
+                        },
+                        {
+                            "wall": 0.373704,
+                            "cpu": 0.372391,
+                            "rss": 50634752
+                        },
+                        {
+                            "wall": 0.388207,
+                            "cpu": 0.387838,
+                            "rss": 50679808
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "10000000",
+                "43"
+            ]
+        },
+        "n-body": {
+            "size": "1000000",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.739509,
+                            "cpu": 0.737214,
+                            "rss": 3792896
+                        },
+                        {
+                            "wall": 1.006456,
+                            "cpu": 0.983719,
+                            "rss": 3792896
+                        },
+                        {
+                            "wall": 0.777177,
+                            "cpu": 0.746409,
+                            "rss": 3792896
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 68.185589,
+                            "cpu": 67.909428,
+                            "rss": 3776512
+                        },
+                        {
+                            "wall": 81.095378,
+                            "cpu": 80.587518,
+                            "rss": 3751936
+                        },
+                        {
+                            "wall": 88.210166,
+                            "cpu": 88.079172,
+                            "rss": 3743744
+                        }
+                    ]
+                },
+                "c": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.050348,
+                            "cpu": 0.05011,
+                            "rss": 1798144
+                        },
+                        {
+                            "wall": 0.061633,
+                            "cpu": 0.060889,
+                            "rss": 1798144
+                        },
+                        {
+                            "wall": 0.089178,
+                            "cpu": 0.088912,
+                            "rss": 1798144
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.064803,
+                            "cpu": 0.065652,
+                            "rss": 1908736
+                        },
+                        {
+                            "wall": 0.077939,
+                            "cpu": 0.077928,
+                            "rss": 1908736
+                        },
+                        {
+                            "wall": 0.119737,
+                            "cpu": 0.120889,
+                            "rss": 1908736
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.730005,
+                            "cpu": 1.708869,
+                            "rss": 36212736
+                        },
+                        {
+                            "wall": 2.020725,
+                            "cpu": 2.03537,
+                            "rss": 36237312
+                        },
+                        {
+                            "wall": 2.347827,
+                            "cpu": 2.353872,
+                            "rss": 36065280
+                        }
+                    ]
+                },
+                "node": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.122475,
+                            "cpu": 0.127649,
+                            "rss": 45678592
+                        },
+                        {
+                            "wall": 0.138578,
+                            "cpu": 0.143144,
+                            "rss": 45957120
+                        },
+                        {
+                            "wall": 0.142023,
+                            "cpu": 0.142638,
+                            "rss": 45768704
+                        }
+                    ]
+                },
+                "perl": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 8.906063,
+                            "cpu": 8.843464,
+                            "rss": 7651328
+                        },
+                        {
+                            "wall": 12.806317,
+                            "cpu": 12.649905,
+                            "rss": 7692288
+                        },
+                        {
+                            "wall": 12.635854,
+                            "cpu": 12.50673,
+                            "rss": 7778304
+                        }
+                    ]
+                },
+                "python": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 4.113879,
+                            "cpu": 4.094041,
+                            "rss": 12386304
+                        },
+                        {
+                            "wall": 5.660876,
+                            "cpu": 5.626241,
+                            "rss": 12386304
+                        },
+                        {
+                            "wall": 5.882706,
+                            "cpu": 5.853569,
+                            "rss": 12353536
+                        }
+                    ]
+                },
+                "chez": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.739682,
+                            "cpu": 1.72382,
+                            "rss": 50683904
+                        },
+                        {
+                            "wall": 2.37005,
+                            "cpu": 2.33252,
+                            "rss": 50712576
+                        },
+                        {
+                            "wall": 2.251599,
+                            "cpu": 2.237,
+                            "rss": 50671616
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "-169075164",
+                "-169086185"
+            ]
+        },
+        "spectral-norm": {
+            "size": "1000",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.511769,
+                            "cpu": 0.509269,
+                            "rss": 3911680
+                        },
+                        {
+                            "wall": 0.734831,
+                            "cpu": 0.725568,
+                            "rss": 3911680
+                        },
+                        {
+                            "wall": 0.638933,
+                            "cpu": 0.63325,
+                            "rss": 3911680
+                        }
+                    ]
+                },
+                "slight-arrays": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.167628,
+                            "cpu": 0.165649,
+                            "rss": 41648128
+                        },
+                        {
+                            "wall": 0.172341,
+                            "cpu": 0.168146,
+                            "rss": 41648128
+                        },
+                        {
+                            "wall": 0.146192,
+                            "cpu": 0.144677,
+                            "rss": 41615360
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 56.102469,
+                            "cpu": 55.877701,
+                            "rss": 3919872
+                        },
+                        {
+                            "wall": 68.562747,
+                            "cpu": 68.331712,
+                            "rss": 3997696
+                        },
+                        {
+                            "wall": 75.49829,
+                            "cpu": 75.172977,
+                            "rss": 3862528
+                        }
+                    ]
+                },
+                "c": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.060344,
+                            "cpu": 0.05995,
+                            "rss": 2174976
+                        },
+                        {
+                            "wall": 0.064679,
+                            "cpu": 0.064471,
+                            "rss": 2174976
+                        },
+                        {
+                            "wall": 0.069,
+                            "cpu": 0.063808,
+                            "rss": 2179072
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.057312,
+                            "cpu": 0.057393,
+                            "rss": 1986560
+                        },
+                        {
+                            "wall": 0.082403,
+                            "cpu": 0.083412,
+                            "rss": 1986560
+                        },
+                        {
+                            "wall": 0.106342,
+                            "cpu": 0.107024,
+                            "rss": 1986560
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.712874,
+                            "cpu": 1.726128,
+                            "rss": 37040128
+                        },
+                        {
+                            "wall": 1.54049,
+                            "cpu": 1.54079,
+                            "rss": 36962304
+                        },
+                        {
+                            "wall": 1.622093,
+                            "cpu": 1.602249,
+                            "rss": 36093952
+                        }
+                    ]
+                },
+                "node": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.126541,
+                            "cpu": 0.1335,
+                            "rss": 46084096
+                        },
+                        {
+                            "wall": 0.162624,
+                            "cpu": 0.17132,
+                            "rss": 46055424
+                        },
+                        {
+                            "wall": 0.144412,
+                            "cpu": 0.150013,
+                            "rss": 46231552
+                        }
+                    ]
+                },
+                "perl": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 10.827754,
+                            "cpu": 10.774216,
+                            "rss": 8060928
+                        },
+                        {
+                            "wall": 13.384442,
+                            "cpu": 13.364881,
+                            "rss": 7925760
+                        },
+                        {
+                            "wall": 14.986147,
+                            "cpu": 14.848064,
+                            "rss": 7823360
+                        }
+                    ]
+                },
+                "python": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 8.05593,
+                            "cpu": 8.034916,
+                            "rss": 12390400
+                        },
+                        {
+                            "wall": 8.692098,
+                            "cpu": 8.676606,
+                            "rss": 12361728
+                        },
+                        {
+                            "wall": 9.638704,
+                            "cpu": 9.627585,
+                            "rss": 12361728
+                        }
+                    ]
+                },
+                "chez": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.023418,
+                            "cpu": 1.003779,
+                            "rss": 50671616
+                        },
+                        {
+                            "wall": 1.050182,
+                            "cpu": 1.043063,
+                            "rss": 50679808
+                        },
+                        {
+                            "wall": 1.390011,
+                            "cpu": 1.382223,
+                            "rss": 50716672
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "1274224148"
+            ]
+        },
+        "ping-pong": {
+            "size": "2000000",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.476717,
+                            "cpu": 0.470736,
+                            "rss": 1626112
+                        },
+                        {
+                            "wall": 0.510169,
+                            "cpu": 0.509762,
+                            "rss": 1626112
+                        },
+                        {
+                            "wall": 0.405058,
+                            "cpu": 0.401446,
+                            "rss": 1626112
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 5.745944,
+                            "cpu": 5.629841,
+                            "rss": 3731456
+                        },
+                        {
+                            "wall": 5.72816,
+                            "cpu": 5.725676,
+                            "rss": 3801088
+                        },
+                        {
+                            "wall": 5.037172,
+                            "cpu": 4.994404,
+                            "rss": 3903488
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.802063,
+                            "cpu": 0.803095,
+                            "rss": 1908736
+                        },
+                        {
+                            "wall": 1.064851,
+                            "cpu": 1.070573,
+                            "rss": 1908736
+                        },
+                        {
+                            "wall": 0.835824,
+                            "cpu": 0.836232,
+                            "rss": 1908736
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.51113,
+                            "cpu": 1.532578,
+                            "rss": 36192256
+                        },
+                        {
+                            "wall": 1.689869,
+                            "cpu": 1.703735,
+                            "rss": 36159488
+                        },
+                        {
+                            "wall": 1.668723,
+                            "cpu": 1.680983,
+                            "rss": 36089856
+                        }
+                    ]
+                },
+                "rust": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.585695,
+                            "cpu": 0.580358,
+                            "rss": 2805760
+                        },
+                        {
+                            "wall": 0.745535,
+                            "cpu": 0.742892,
+                            "rss": 2781184
+                        },
+                        {
+                            "wall": 0.707536,
+                            "cpu": 0.699177,
+                            "rss": 2912256
+                        }
+                    ]
+                },
+                "gambit": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.552726,
+                            "cpu": 0.547093,
+                            "rss": 155607040
+                        },
+                        {
+                            "wall": 0.536319,
+                            "cpu": 0.527234,
+                            "rss": 155693056
+                        },
+                        {
+                            "wall": 0.731138,
+                            "cpu": 0.730397,
+                            "rss": 155697152
+                        }
+                    ]
+                },
+                "racket": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 2.825381,
+                            "cpu": 2.815223,
+                            "rss": 109740032
+                        },
+                        {
+                            "wall": 2.20501,
+                            "cpu": 2.192322,
+                            "rss": 110026752
+                        },
+                        {
+                            "wall": 2.722491,
+                            "cpu": 2.708957,
+                            "rss": 110174208
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "2000000"
+            ]
+        },
+        "payload": {
+            "size": "1000000",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.976249,
+                            "cpu": 0.958452,
+                            "rss": 1626112
+                        },
+                        {
+                            "wall": 1.270201,
+                            "cpu": 1.2668,
+                            "rss": 1626112
+                        },
+                        {
+                            "wall": 0.90704,
+                            "cpu": 0.883076,
+                            "rss": 1626112
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 2.966777,
+                            "cpu": 2.960656,
+                            "rss": 3760128
+                        },
+                        {
+                            "wall": 2.818177,
+                            "cpu": 2.80436,
+                            "rss": 3788800
+                        },
+                        {
+                            "wall": 2.53737,
+                            "cpu": 2.513397,
+                            "rss": 3776512
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.430781,
+                            "cpu": 0.411248,
+                            "rss": 1908736
+                        },
+                        {
+                            "wall": 0.475968,
+                            "cpu": 0.473671,
+                            "rss": 1908736
+                        },
+                        {
+                            "wall": 0.460239,
+                            "cpu": 0.458115,
+                            "rss": 1908736
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 2.057618,
+                            "cpu": 2.038642,
+                            "rss": 36098048
+                        },
+                        {
+                            "wall": 2.670642,
+                            "cpu": 2.687493,
+                            "rss": 35975168
+                        },
+                        {
+                            "wall": 1.927925,
+                            "cpu": 1.931637,
+                            "rss": 36069376
+                        }
+                    ]
+                },
+                "rust": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.398306,
+                            "cpu": 0.393901,
+                            "rss": 2879488
+                        },
+                        {
+                            "wall": 0.349985,
+                            "cpu": 0.346751,
+                            "rss": 2777088
+                        },
+                        {
+                            "wall": 0.41582,
+                            "cpu": 0.414939,
+                            "rss": 2752512
+                        }
+                    ]
+                },
+                "gambit": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.42518,
+                            "cpu": 0.424776,
+                            "rss": 155701248
+                        },
+                        {
+                            "wall": 0.302936,
+                            "cpu": 0.30098,
+                            "rss": 155656192
+                        },
+                        {
+                            "wall": 0.407245,
+                            "cpu": 0.406612,
+                            "rss": 155652096
+                        }
+                    ]
+                },
+                "racket": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.267339,
+                            "cpu": 1.259908,
+                            "rss": 110231552
+                        },
+                        {
+                            "wall": 1.37982,
+                            "cpu": 1.327515,
+                            "rss": 111316992
+                        },
+                        {
+                            "wall": 1.38401,
+                            "cpu": 1.366024,
+                            "rss": 111161344
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "1000000",
+                "5050"
+            ]
+        },
+        "thread-ring": {
+            "size": "10000000",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.67616,
+                            "cpu": 0.674975,
+                            "rss": 3985408
+                        },
+                        {
+                            "wall": 0.779121,
+                            "cpu": 0.771223,
+                            "rss": 3985408
+                        },
+                        {
+                            "wall": 0.693957,
+                            "cpu": 0.690126,
+                            "rss": 3985408
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 11.379655,
+                            "cpu": 11.327057,
+                            "rss": 4026368
+                        },
+                        {
+                            "wall": 13.039342,
+                            "cpu": 12.846724,
+                            "rss": 3899392
+                        },
+                        {
+                            "wall": 14.884799,
+                            "cpu": 14.834668,
+                            "rss": 3923968
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 2.112747,
+                            "cpu": 2.115063,
+                            "rss": 3350528
+                        },
+                        {
+                            "wall": 2.218272,
+                            "cpu": 2.210559,
+                            "rss": 3350528
+                        },
+                        {
+                            "wall": 2.178655,
+                            "cpu": 2.176557,
+                            "rss": 3350528
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 3.52993,
+                            "cpu": 3.539554,
+                            "rss": 36978688
+                        },
+                        {
+                            "wall": 4.39935,
+                            "cpu": 4.37898,
+                            "rss": 36777984
+                        },
+                        {
+                            "wall": 4.413127,
+                            "cpu": 4.418931,
+                            "rss": 37171200
+                        }
+                    ]
+                },
+                "rust": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.208615,
+                            "cpu": 1.202791,
+                            "rss": 3555328
+                        },
+                        {
+                            "wall": 1.480743,
+                            "cpu": 1.473781,
+                            "rss": 3682304
+                        },
+                        {
+                            "wall": 1.524845,
+                            "cpu": 1.523829,
+                            "rss": 3670016
+                        }
+                    ]
+                },
+                "gambit": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.486763,
+                            "cpu": 1.482054,
+                            "rss": 152285184
+                        },
+                        {
+                            "wall": 2.023503,
+                            "cpu": 1.99583,
+                            "rss": 152281088
+                        },
+                        {
+                            "wall": 2.422648,
+                            "cpu": 2.4146,
+                            "rss": 152289280
+                        }
+                    ]
+                },
+                "racket": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 6.652822,
+                            "cpu": 6.638866,
+                            "rss": 114380800
+                        },
+                        {
+                            "wall": 6.746544,
+                            "cpu": 6.714968,
+                            "rss": 114376704
+                        },
+                        {
+                            "wall": 7.183586,
+                            "cpu": 7.08037,
+                            "rss": 114294784
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "361"
+            ]
+        },
+        "fan-in": {
+            "size": "10000000",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.458058,
+                            "cpu": 0.455241,
+                            "rss": 477679616
+                        },
+                        {
+                            "wall": 0.553802,
+                            "cpu": 0.548701,
+                            "rss": 477679616
+                        },
+                        {
+                            "wall": 0.489948,
+                            "cpu": 0.479396,
+                            "rss": 477679616
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": false,
+                    "runs": [],
+                    "timeout": 400.0,
+                    "error": ""
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.433393,
+                            "cpu": 0.428193,
+                            "rss": 2170880
+                        },
+                        {
+                            "wall": 0.506583,
+                            "cpu": 0.492632,
+                            "rss": 2170880
+                        },
+                        {
+                            "wall": 0.54383,
+                            "cpu": 0.545388,
+                            "rss": 2170880
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 2.104595,
+                            "cpu": 2.124602,
+                            "rss": 637030400
+                        },
+                        {
+                            "wall": 2.902812,
+                            "cpu": 2.903394,
+                            "rss": 637259776
+                        },
+                        {
+                            "wall": 2.971803,
+                            "cpu": 2.980749,
+                            "rss": 637100032
+                        }
+                    ]
+                },
+                "rust": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.649948,
+                            "cpu": 0.64906,
+                            "rss": 97882112
+                        },
+                        {
+                            "wall": 0.649064,
+                            "cpu": 0.645881,
+                            "rss": 97787904
+                        },
+                        {
+                            "wall": 0.603852,
+                            "cpu": 0.586245,
+                            "rss": 97800192
+                        }
+                    ]
+                },
+                "gambit": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 2.597658,
+                            "cpu": 2.595392,
+                            "rss": 154161152
+                        },
+                        {
+                            "wall": 2.826693,
+                            "cpu": 2.825631,
+                            "rss": 154128384
+                        },
+                        {
+                            "wall": 3.037917,
+                            "cpu": 3.017845,
+                            "rss": 154083328
+                        }
+                    ]
+                },
+                "racket": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.51305,
+                            "cpu": 1.507184,
+                            "rss": 460935168
+                        },
+                        {
+                            "wall": 1.652604,
+                            "cpu": 1.639136,
+                            "rss": 461676544
+                        },
+                        {
+                            "wall": 1.976218,
+                            "cpu": 1.954825,
+                            "rss": 462008320
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "505000000"
+            ]
+        },
+        "spawn": {
+            "size": "1000000",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.13439,
+                            "cpu": 0.133857,
+                            "rss": 50122752
+                        },
+                        {
+                            "wall": 0.13769,
+                            "cpu": 0.13685,
+                            "rss": 50122752
+                        },
+                        {
+                            "wall": 0.210934,
+                            "cpu": 0.20716,
+                            "rss": 50122752
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 24.919917,
+                            "cpu": 24.882298,
+                            "rss": 358739968
+                        },
+                        {
+                            "wall": 27.885112,
+                            "cpu": 27.773522,
+                            "rss": 358850560
+                        },
+                        {
+                            "wall": 31.283365,
+                            "cpu": 31.187798,
+                            "rss": 358715392
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.226741,
+                            "cpu": 1.230319,
+                            "rss": 125181952
+                        },
+                        {
+                            "wall": 1.524829,
+                            "cpu": 1.515541,
+                            "rss": 102899712
+                        },
+                        {
+                            "wall": 1.622823,
+                            "cpu": 1.619096,
+                            "rss": 100933632
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.116024,
+                            "cpu": 1.130214,
+                            "rss": 112492544
+                        },
+                        {
+                            "wall": 1.593588,
+                            "cpu": 1.613148,
+                            "rss": 112488448
+                        },
+                        {
+                            "wall": 1.183526,
+                            "cpu": 1.186351,
+                            "rss": 112566272
+                        }
+                    ]
+                },
+                "rust": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.391855,
+                            "cpu": 0.384566,
+                            "rss": 266682368
+                        },
+                        {
+                            "wall": 0.4736,
+                            "cpu": 0.449518,
+                            "rss": 266760192
+                        },
+                        {
+                            "wall": 0.501839,
+                            "cpu": 0.501168,
+                            "rss": 266698752
+                        }
+                    ]
+                },
+                "gambit": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.063351,
+                            "cpu": 1.06033,
+                            "rss": 249110528
+                        },
+                        {
+                            "wall": 1.049146,
+                            "cpu": 1.042408,
+                            "rss": 254124032
+                        },
+                        {
+                            "wall": 1.341882,
+                            "cpu": 1.326238,
+                            "rss": 366788608
+                        }
+                    ]
+                },
+                "racket": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 3.110843,
+                            "cpu": 3.097662,
+                            "rss": 107728896
+                        },
+                        {
+                            "wall": 4.170248,
+                            "cpu": 4.124479,
+                            "rss": 107507712
+                        },
+                        {
+                            "wall": 4.720885,
+                            "cpu": 4.702317,
+                            "rss": 107216896
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "499999500000"
+            ]
+        },
+        "idle-memory": {
+            "size": "1000000",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.851805,
+                            "cpu": 0.851261,
+                            "rss": 579915776
+                        },
+                        {
+                            "wall": 0.789496,
+                            "cpu": 0.781466,
+                            "rss": 579915776
+                        },
+                        {
+                            "wall": 0.850062,
+                            "cpu": 0.844433,
+                            "rss": 579915776
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 43.216541,
+                            "cpu": 43.088654,
+                            "rss": 494669824
+                        },
+                        {
+                            "wall": 51.839634,
+                            "cpu": 51.737279,
+                            "rss": 494575616
+                        },
+                        {
+                            "wall": 49.585181,
+                            "cpu": 49.289763,
+                            "rss": 494710784
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 5.051311,
+                            "cpu": 5.067666,
+                            "rss": 2920710144
+                        },
+                        {
+                            "wall": 3.847764,
+                            "cpu": 3.864158,
+                            "rss": 2885324800
+                        },
+                        {
+                            "wall": 4.608574,
+                            "cpu": 4.589877,
+                            "rss": 2893910016
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 3.931586,
+                            "cpu": 3.921043,
+                            "rss": 2790797312
+                        },
+                        {
+                            "wall": 4.050048,
+                            "cpu": 4.033594,
+                            "rss": 2790707200
+                        },
+                        {
+                            "wall": 4.600648,
+                            "cpu": 4.581721,
+                            "rss": 2792402944
+                        }
+                    ]
+                },
+                "rust": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.713646,
+                            "cpu": 1.672329,
+                            "rss": 1043083264
+                        },
+                        {
+                            "wall": 1.57402,
+                            "cpu": 1.557818,
+                            "rss": 1043066880
+                        },
+                        {
+                            "wall": 1.967387,
+                            "cpu": 1.965791,
+                            "rss": 1043087360
+                        }
+                    ]
+                },
+                "gambit": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 3.030961,
+                            "cpu": 3.007944,
+                            "rss": 1907478528
+                        },
+                        {
+                            "wall": 2.801027,
+                            "cpu": 2.778351,
+                            "rss": 1861603328
+                        },
+                        {
+                            "wall": 3.442447,
+                            "cpu": 3.371854,
+                            "rss": 1847443456
+                        }
+                    ]
+                },
+                "racket": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 42.836828,
+                            "cpu": 42.67502,
+                            "rss": 3913641984
+                        },
+                        {
+                            "wall": 43.435206,
+                            "cpu": 43.314231,
+                            "rss": 3909914624
+                        },
+                        {
+                            "wall": 48.141661,
+                            "cpu": 47.870302,
+                            "rss": 3910074368
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "1000000"
+            ]
+        },
+        "parallel-fib": {
+            "size": "30",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.404272,
+                            "cpu": 0.403162,
+                            "rss": 1888256
+                        },
+                        {
+                            "wall": 0.503656,
+                            "cpu": 0.499085,
+                            "rss": 1888256
+                        },
+                        {
+                            "wall": 0.440282,
+                            "cpu": 0.431356,
+                            "rss": 1888256
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 68.168901,
+                            "cpu": 67.946911,
+                            "rss": 3768320
+                        },
+                        {
+                            "wall": 80.187436,
+                            "cpu": 80.02494,
+                            "rss": 3923968
+                        },
+                        {
+                            "wall": 77.324808,
+                            "cpu": 76.956339,
+                            "rss": 3743744
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.307295,
+                            "cpu": 0.309082,
+                            "rss": 2039808
+                        },
+                        {
+                            "wall": 0.261525,
+                            "cpu": 0.262313,
+                            "rss": 2039808
+                        },
+                        {
+                            "wall": 0.310335,
+                            "cpu": 0.304856,
+                            "rss": 2039808
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.767298,
+                            "cpu": 0.778363,
+                            "rss": 36802560
+                        },
+                        {
+                            "wall": 0.865135,
+                            "cpu": 0.875241,
+                            "rss": 36786176
+                        },
+                        {
+                            "wall": 0.976688,
+                            "cpu": 0.99676,
+                            "rss": 36642816
+                        }
+                    ]
+                },
+                "rust": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.166477,
+                            "cpu": 0.165441,
+                            "rss": 2904064
+                        },
+                        {
+                            "wall": 0.196701,
+                            "cpu": 0.196389,
+                            "rss": 2883584
+                        },
+                        {
+                            "wall": 0.203508,
+                            "cpu": 0.20127,
+                            "rss": 2715648
+                        }
+                    ]
+                },
+                "gambit": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.37585,
+                            "cpu": 0.363445,
+                            "rss": 11251712
+                        },
+                        {
+                            "wall": 0.420044,
+                            "cpu": 0.414146,
+                            "rss": 11165696
+                        },
+                        {
+                            "wall": 0.409863,
+                            "cpu": 0.409474,
+                            "rss": 11161600
+                        }
+                    ]
+                },
+                "racket": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.572704,
+                            "cpu": 0.572276,
+                            "rss": 68829184
+                        },
+                        {
+                            "wall": 0.630399,
+                            "cpu": 0.629674,
+                            "rss": 68710400
+                        },
+                        {
+                            "wall": 0.610084,
+                            "cpu": 0.60897,
+                            "rss": 68591616
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "53250560"
+            ]
+        },
+        "latency": {
+            "size": "10",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 4.70498,
+                            "cpu": 4.661415,
+                            "rss": 486592512,
+                            "latency": {
+                                "idle": [
+                                    0,
+                                    800,
+                                    2428,
+                                    500
+                                ],
+                                "busy": [
+                                    6,
+                                    119,
+                                    2780,
+                                    797
+                                ],
+                                "heap": [
+                                    406,
+                                    941,
+                                    4704,
+                                    2912
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 4.711678,
+                            "cpu": 4.631089,
+                            "rss": 486789120,
+                            "latency": {
+                                "idle": [
+                                    2,
+                                    24,
+                                    40,
+                                    500
+                                ],
+                                "busy": [
+                                    8,
+                                    151,
+                                    1013,
+                                    941
+                                ],
+                                "heap": [
+                                    407,
+                                    1033,
+                                    3307,
+                                    2772
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 4.824822,
+                            "cpu": 4.730583,
+                            "rss": 486715392,
+                            "latency": {
+                                "idle": [
+                                    1,
+                                    37,
+                                    519,
+                                    500
+                                ],
+                                "busy": [
+                                    8,
+                                    89,
+                                    802,
+                                    990
+                                ],
+                                "heap": [
+                                    435,
+                                    1473,
+                                    4164,
+                                    2779
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "rs-slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 262.748011,
+                            "cpu": 261.747087,
+                            "rss": 279556096,
+                            "latency": {
+                                "idle": [
+                                    0,
+                                    0,
+                                    3000,
+                                    500
+                                ],
+                                "busy": [
+                                    0,
+                                    5000,
+                                    16000,
+                                    159128
+                                ],
+                                "heap": [
+                                    0,
+                                    622000,
+                                    710000,
+                                    89029
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 268.974281,
+                            "cpu": 267.5871,
+                            "rss": 279498752,
+                            "latency": {
+                                "idle": [
+                                    0,
+                                    0,
+                                    0,
+                                    500
+                                ],
+                                "busy": [
+                                    0,
+                                    5000,
+                                    14000,
+                                    149616
+                                ],
+                                "heap": [
+                                    0,
+                                    648000,
+                                    704000,
+                                    104791
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 300.533433,
+                            "cpu": 298.883226,
+                            "rss": 279482368,
+                            "latency": {
+                                "idle": [
+                                    0,
+                                    0,
+                                    0,
+                                    500
+                                ],
+                                "busy": [
+                                    0,
+                                    9000,
+                                    81000,
+                                    176181
+                                ],
+                                "heap": [
+                                    0,
+                                    732000,
+                                    813000,
+                                    106185
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "go": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 1.390965,
+                            "cpu": 1.397636,
+                            "rss": 165003264,
+                            "latency": {
+                                "idle": [
+                                    1,
+                                    4,
+                                    191,
+                                    500
+                                ],
+                                "busy": [
+                                    9958,
+                                    20133,
+                                    20444,
+                                    615
+                                ],
+                                "heap": [
+                                    14,
+                                    116,
+                                    180,
+                                    218
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 1.344437,
+                            "cpu": 1.339732,
+                            "rss": 165920768,
+                            "latency": {
+                                "idle": [
+                                    1,
+                                    11,
+                                    89,
+                                    500
+                                ],
+                                "busy": [
+                                    10112,
+                                    20508,
+                                    25503,
+                                    589
+                                ],
+                                "heap": [
+                                    14,
+                                    109,
+                                    114,
+                                    199
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 1.516228,
+                            "cpu": 1.424726,
+                            "rss": 165920768,
+                            "latency": {
+                                "idle": [
+                                    2,
+                                    2242,
+                                    3767,
+                                    500
+                                ],
+                                "busy": [
+                                    10137,
+                                    21237,
+                                    26742,
+                                    692
+                                ],
+                                "heap": [
+                                    15,
+                                    74,
+                                    220,
+                                    238
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "erlang": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 5.471103,
+                            "cpu": 7.401969,
+                            "rss": 1721810944,
+                            "latency": {
+                                "idle": [
+                                    1,
+                                    29,
+                                    825,
+                                    500
+                                ],
+                                "busy": [
+                                    23,
+                                    57,
+                                    606,
+                                    1447
+                                ],
+                                "heap": [
+                                    2,
+                                    390,
+                                    1918,
+                                    2542
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 6.260145,
+                            "cpu": 8.640752,
+                            "rss": 1721024512,
+                            "latency": {
+                                "idle": [
+                                    4,
+                                    48,
+                                    168,
+                                    500
+                                ],
+                                "busy": [
+                                    25,
+                                    53,
+                                    1022,
+                                    1513
+                                ],
+                                "heap": [
+                                    3,
+                                    1081,
+                                    15344,
+                                    3180
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 7.231123,
+                            "cpu": 9.801865,
+                            "rss": 1707892736,
+                            "latency": {
+                                "idle": [
+                                    4,
+                                    1436,
+                                    3125,
+                                    500
+                                ],
+                                "busy": [
+                                    27,
+                                    570,
+                                    1976,
+                                    1677
+                                ],
+                                "heap": [
+                                    5,
+                                    6841,
+                                    13359,
+                                    3831
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "rust": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.909686,
+                            "cpu": 0.905521,
+                            "rss": 82817024,
+                            "latency": {
+                                "idle": [
+                                    0,
+                                    5,
+                                    129,
+                                    500
+                                ],
+                                "busy": [
+                                    122549,
+                                    241498,
+                                    243488,
+                                    244
+                                ],
+                                "heap": [
+                                    12,
+                                    73,
+                                    162,
+                                    124
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 0.982589,
+                            "cpu": 0.959117,
+                            "rss": 82784256,
+                            "latency": {
+                                "idle": [
+                                    0,
+                                    637,
+                                    1030,
+                                    500
+                                ],
+                                "busy": [
+                                    147480,
+                                    292417,
+                                    294414,
+                                    295
+                                ],
+                                "heap": [
+                                    19,
+                                    1627,
+                                    2626,
+                                    144
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 1.076114,
+                            "cpu": 1.001934,
+                            "rss": 82796544,
+                            "latency": {
+                                "idle": [
+                                    1,
+                                    5218,
+                                    8862,
+                                    500
+                                ],
+                                "busy": [
+                                    188670,
+                                    372587,
+                                    375584,
+                                    376
+                                ],
+                                "heap": [
+                                    16,
+                                    32,
+                                    32,
+                                    153
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "gambit": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 4.364892,
+                            "cpu": 4.359505,
+                            "rss": 1043611648,
+                            "latency": {
+                                "idle": [
+                                    2,
+                                    67,
+                                    1018,
+                                    500
+                                ],
+                                "busy": [
+                                    9198,
+                                    19166,
+                                    19177,
+                                    716
+                                ],
+                                "heap": [
+                                    50925,
+                                    218360,
+                                    245263,
+                                    2789
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 4.297608,
+                            "cpu": 4.239636,
+                            "rss": 1043611648,
+                            "latency": {
+                                "idle": [
+                                    6,
+                                    64,
+                                    215,
+                                    500
+                                ],
+                                "busy": [
+                                    9274,
+                                    19107,
+                                    23097,
+                                    739
+                                ],
+                                "heap": [
+                                    41134,
+                                    199866,
+                                    214832,
+                                    2508
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 5.065864,
+                            "cpu": 4.976997,
+                            "rss": 1043742720,
+                            "latency": {
+                                "idle": [
+                                    7,
+                                    2892,
+                                    4886,
+                                    500
+                                ],
+                                "busy": [
+                                    9885,
+                                    22803,
+                                    25308,
+                                    756
+                                ],
+                                "heap": [
+                                    61822,
+                                    261339,
+                                    294267,
+                                    3308
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "racket": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 10.140615,
+                            "cpu": 10.081908,
+                            "rss": 555696128,
+                            "latency": {
+                                "idle": [
+                                    4,
+                                    14278,
+                                    15647,
+                                    500
+                                ],
+                                "busy": [
+                                    1041,
+                                    4717,
+                                    5141,
+                                    688
+                                ],
+                                "heap": [
+                                    1642968,
+                                    3231666,
+                                    3253031,
+                                    8169
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 13.154362,
+                            "cpu": 13.076234,
+                            "rss": 590991360,
+                            "latency": {
+                                "idle": [
+                                    7,
+                                    21079,
+                                    23073,
+                                    500
+                                ],
+                                "busy": [
+                                    71933,
+                                    114645,
+                                    114859,
+                                    940
+                                ],
+                                "heap": [
+                                    2756571,
+                                    5777140,
+                                    5795506,
+                                    10736
+                                ]
+                            }
+                        },
+                        {
+                            "wall": 12.732639,
+                            "cpu": 12.680948,
+                            "rss": 543346688,
+                            "latency": {
+                                "idle": [
+                                    6,
+                                    17425,
+                                    20417,
+                                    500
+                                ],
+                                "busy": [
+                                    35072,
+                                    82812,
+                                    83807,
+                                    910
+                                ],
+                                "heap": [
+                                    3105566,
+                                    5176020,
+                                    5230654,
+                                    10201
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "102334155",
+                "1009499500"
+            ]
+        },
+        "bank": {
+            "size": "1000000",
+            "impls": {
+                "slight": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.759522,
+                            "cpu": 0.757127,
+                            "rss": 2076672
+                        },
+                        {
+                            "wall": 0.834169,
+                            "cpu": 0.8261,
+                            "rss": 2076672
+                        },
+                        {
+                            "wall": 0.807687,
+                            "cpu": 0.805002,
+                            "rss": 2076672
+                        }
+                    ]
+                },
+                "c": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 0.045531,
+                            "cpu": 0.045088,
+                            "rss": 2781184
+                        },
+                        {
+                            "wall": 0.055442,
+                            "cpu": 0.054974,
+                            "rss": 2781184
+                        },
+                        {
+                            "wall": 0.041163,
+                            "cpu": 0.04089,
+                            "rss": 2777088
+                        }
+                    ]
+                },
+                "python": {
+                    "ok": true,
+                    "runs": [
+                        {
+                            "wall": 10.609827,
+                            "cpu": 10.604026,
+                            "rss": 20783104
+                        },
+                        {
+                            "wall": 9.926982,
+                            "cpu": 9.817062,
+                            "rss": 20639744
+                        },
+                        {
+                            "wall": 9.447536,
+                            "cpu": 9.40992,
+                            "rss": 20647936
+                        }
+                    ]
+                }
+            },
+            "expected": [
+                "1000000",
+                "2284826450",
+                "719568"
+            ]
+        }
+    }
+}

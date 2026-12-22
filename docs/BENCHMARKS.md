@@ -8,7 +8,8 @@ run worth keeping, as JSON and as a Markdown summary.
     make bench BENCH=--quick    # small sizes, to see that everything works
     python3 bench/run.py --only fib,n-body --langs slight,c --runs 10
 
-A full run takes about an hour, mostly Perl and Python. Languages whose
+A full run takes about an hour, mostly Perl and Python, and more than
+another with rs-slight (`--langs` leaves it out). Languages whose
 tools aren't installed are left out, and said to be. On a Mac, `brew
 install go erlang chezscheme`; Node, Perl and Python are there already
 (Node for the compiler, the others with Xcode's tools). On Debian or
@@ -300,6 +301,67 @@ the script warns of). A few minutes either way.
 ## Results
 
 Each run's full tables are in `bench/results/`. What they say:
+
+### The cloud machine, 22 Dec: rs-slight (D302)
+
+`2026-12-22-1709-linux-intel-xeon-processor-2-10ghz` (slight `848c38c`,
+rs-slight `54ecf43`): every program, three runs of each, on one core.
+Racket's places and what else uses every core were left out, and so was
+Swish, which isn't installed there. How many times as long as each of the
+others rs-slight takes, medians over medians:
+
+| | rs-slight | ÷ slight | ÷ Perl | ÷ Python | ÷ Erlang |
+|---|---:|---:|---:|---:|---:|
+| `fib` | 54.7 s | 169 | 3.1 | 10 | 79 |
+| `tak` | 40.1 s | 123 | 1.7 | 7.9 | 72 |
+| `binary-trees` | 66.0 s | 31 | 1.8 | 8.2 | 63 |
+| `nqueens` | 105.2 s | 150 | 4.3 | 11 | 94 |
+| `deriv` | 39.8 s | 61 | 2.6 | 8.8 | 77 |
+| `n-body` | 81.1 s | 104 | 6.4 | 14 | 40 |
+| `spectral-norm` | 68.6 s | 107 | 5.1 | 7.9 | 42 |
+| `ping-pong` | 5.73 s | 12 | | | 3.4 |
+| `payload` | 2.82 s | 2.9 | | | 1.4 |
+| `thread-ring` | 13.0 s | 19 | | | 3.0 |
+| `fan-in` | not done in 400 s | | | | |
+| `spawn` | 27.9 s | 203 | | | 24 |
+| `idle-memory` | 49.6 s | 58 | | | 12 |
+| `parallel-fib` | 77.3 s | 176 | | | 89 |
+
+The machine is noisy: rs-slight's three runs of `fib` took 41.6, 54.7 and
+60.1 s. Read these for their size, not their second digit.
+
+- **Computing, it's the slowest here,** in every program: over the seven
+  sequential ones, by geometric mean, 94 times slight's time, 9.5 times
+  Python's and 3.2 times Perl's. `fib` takes 23 machine steps a call
+  (`--stats`), some 19 ns each.
+- **Passing messages, it's nearest the others:** 3.4 times Erlang's time
+  in `ping-pong`, 3.0 in `thread-ring` and 1.4 in `payload`, and about
+  twice Racket's in all three. In `payload` it passes the list by
+  reference, where slight and Erlang copy it.
+- **It's small.** A program that holds little peaks under 4 MB. A process
+  waiting is 491 bytes, the least of any here (slight's is 578, Erlang's
+  2,754), though a million take 49.6 s. `binary-trees` peaks at 20 MB, the
+  least too, C's 35 included: its node is one cell.
+- **`fan-in` doesn't finish.** Its time grows faster than its messages:
+  on its own, 0.32 s for 100,000, 1.5 for 300,000 and 13.9 for a million,
+  11.9 of that collecting. Each sender goes to the back of the run queue
+  when it sends, so the receiver takes one message for every hundred sent
+  and its mailbox grows; and every collection walks the whole mailbox,
+  which, holding integers, adds nothing to the heap whose size says when
+  to collect next. The cure would be in rs-slight.
+- **`spawn` and `idle-memory`** are largely collecting too, about half
+  their time in a run with `--stats`. A `fork` there doesn't give way, so
+  `spawn`'s million children are all queued before any runs, at 359 MB.
+- **`latency`:** beside a process that never waits, 5 ms at the 99th
+  percentile and 16 at the worst, better than Go's 20.5 and 25.5, though
+  only because the program asks for a share of steps. Beside a big heap,
+  648 ms and 710: its collector stops everything, where slight's 1.0 ms
+  is D298's pauses.
+- **It starts** in 5 ms, where slight takes 2, Perl 3 and Python 18.
+
+Built with `opt-level = 3` in place of its own `"s"` it was 10 to 30 per
+cent faster, by three noisy runs of three small programs: worth having,
+but it changes none of this.
 
 ### The M2 Max, 15 Nov: after the memory review (D294 to D300)
 

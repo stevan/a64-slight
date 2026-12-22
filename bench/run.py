@@ -587,7 +587,8 @@ def main():
                 entry['impls'][n]['timeout'] = args.timeout
             if wrong:
                 entry['impls'][n]['error'] = (r['out'] + r['err'])[-2000:]
-                print('%-13s %-10s WRONG: %s' % (b, n, ' '.join(lines(r['out'] + r['err']))[-300:]))
+                said = 'not done in %d s' % args.timeout if r['late'] else 'WRONG: ' + ' '.join(lines(r['out'] + r['err']))[-300:]
+                print('%-13s %-10s %s' % (b, n, said))
             else:
                 jobs.append((b, n, size, min(args.runs, max(3, int(args.budget / max(r['wall'], 0.001))))))
 
