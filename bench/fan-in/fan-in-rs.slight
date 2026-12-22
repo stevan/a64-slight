@@ -1,0 +1,16 @@
+; fan-in, for rs-slight: 100 processes each send their number n/100 times
+; to one, which sums what it's sent: many senders, one mailbox.
+
+(defun sender (to s m)
+    (when (> m 0)
+        (proc/send to s)
+        (sender to s (- m 1))))
+
+(defun gather (n sum)
+    (if (== n 0) sum (gather (- n 1) (+ sum (proc/recv)))))
+
+(print (proc/run (lambda ()
+    (let n  (car @ARGV))
+    (let me (proc/self))
+    (dotimes 1 101 (lambda (s) (proc/detach (fork (sender me s (/ n 100))))))
+    (gather n 0))))

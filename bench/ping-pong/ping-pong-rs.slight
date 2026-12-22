@@ -1,0 +1,15 @@
+; ping-pong, for rs-slight: n round trips between two processes, each a
+; message there and one back.
+
+(defun pong ()
+    (recv
+        ((:ping from i) (proc/send from (list :pong i)) (pong))
+        ((:stop)        :stopped)))
+
+(defun ping (me p i n)
+    (if (== i n)
+        (do (proc/send p (list :stop)) n)
+        (do (proc/send p (list :ping me i))
+            (recv ((:pong _) (ping me p (+ i 1) n))))))
+
+(print (proc/run (lambda () (ping (proc/self) (fork (pong)) 0 (car @ARGV)))))

@@ -8180,3 +8180,19 @@ unbounded. What was built, for whoever thinks of it again:
   against one (it would fault whichever process asked for memory as
   it was passed, not the one that holds it), and Stevan hasn't asked
   for one.
+
+**D302. rs-slight in the benchmarks.** *(Stevan, Dec 2026: "I am curious
+how rs-slight compares to a64-slight and the other languages in that
+benchmark suite.")* Slight's interpreter in Rust, in every program but
+`bank`, as `bench/NAME/NAME-rs.slight`. The details were Claude's:
+
+- **A checkout beside this one,** `../rs-slight` or `RS_SLIGHT`, built by
+  the harness under `build/bench/` as its own `Cargo.toml` says, and left
+  out if it isn't there. Rejected: a `slight` on `PATH`, which could be
+  any version, where the summary names the commit.
+- **Programs of its own,** since the languages differ (`proc/send` for
+  `send`, `...rest` for `& rest`, records for tuples), each written as
+  rs-slight's guide would have it, not the fastest that could be found.
+- **No share of steps** but in `latency`: the default is measured.
+- **A program that isn't done in time** (`--timeout`) says so in the
+  summary, rather than "wrong output or failed".

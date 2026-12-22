@@ -1,0 +1,10 @@
+; parallel-fib, for rs-slight: 64 processes each work out fib(k), and
+; their answers are summed. rs-slight runs them all on one core.
+
+(defun fib (n)
+    (if (< n 2) n (+ (fib (- n 1)) (fib (- n 2)))))
+
+(print (proc/run (lambda ()
+    (let k       (car @ARGV))
+    (let workers (map (lambda (_) (fork (fib k))) (range 1 64 1)))
+    (sum (map proc/join workers)))))

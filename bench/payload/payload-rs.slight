@@ -1,0 +1,17 @@
+; payload, for rs-slight: ping-pong with something in each message (D237):
+; n round trips, each message carrying the same list of 100 integers.
+; rs-slight's processes share one heap, so the list is passed by
+; reference, not copied. Prints n, and the list's sum as it ends up.
+
+(defun pong ()
+    (recv
+        ((:ping from data) (proc/send from (list :pong data)) (pong))
+        ((:stop)           :stopped)))
+
+(defun ping (me p i n data)
+    (if (== i n)
+        (do (proc/send p (list :stop)) (print n) (sum data))
+        (do (proc/send p (list :ping me data))
+            (recv ((:pong back) (ping me p (+ i 1) n back))))))
+
+(print (proc/run (lambda () (ping (proc/self) (fork (pong)) 0 (car @ARGV) (range 1 100 1)))))

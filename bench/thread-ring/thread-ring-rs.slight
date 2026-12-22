@@ -1,0 +1,24 @@
+; thread-ring, the Benchmarks Game's, for rs-slight: 503 processes in a
+; ring pass a token on n times, one less each time; the one handed 0 says
+; who it is (from 1).
+
+(defun member (id root)
+    (recv ((:next next) (relay id next root))))
+
+(defun relay (id next root)
+    (recv
+        (0 (proc/send root id))
+        (n (proc/send next (- n 1)) (relay id next root))))
+
+; Tell each process in the ring who comes after it, the last the first.
+(defun close (ring first)
+    (match ring
+        ((p)              (proc/send p (list :next first)))
+        ((p next ...rest) (proc/send p (list :next next)) (close (cons next rest) first))))
+
+(print (proc/run (lambda ()
+    (let me   (proc/self))
+    (let ring (map (lambda (id) (proc/detach (fork (member id me)))) (range 1 503 1)))
+    (close ring (car ring))
+    (proc/send (car ring) (car @ARGV))
+    (proc/recv))))

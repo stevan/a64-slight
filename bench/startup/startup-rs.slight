@@ -1,0 +1,4 @@
+; startup, for rs-slight: nothing but starting (reading its libraries, which
+; are built in as source, included) and ending.
+
+(print 0)

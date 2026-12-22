@@ -1,0 +1,26 @@
+; idle-memory, for rs-slight: n processes, all waiting for a message at
+; once, then each asked for 1 and ending; the answers summed. Its peak
+; memory, less startup's, over n is what a waiting process costs (with its
+; pid kept in a list, as the other languages keep theirs).
+
+(defun idle () (recv ((:ping from) (proc/send from 1))))
+
+(defun start (n acc)
+    (if (== n 0) acc (start (- n 1) (cons (proc/detach (fork (idle))) acc))))
+
+(defun ask (pids me)
+    (match pids
+        (()          ())
+        ((p ...rest) (proc/send p (list :ping me)) (ask rest me))))
+
+(defun gather (n acc)
+    (if (== n 0) acc (gather (- n 1) (+ acc (proc/recv)))))
+
+; A fork doesn't let the new process run, so yield: all of them are then
+; waiting before any is asked.
+(print (proc/run (lambda ()
+    (let n    (car @ARGV))
+    (let pids (start n ()))
+    (proc/yield)
+    (ask pids (proc/self))
+    (gather n 0))))

@@ -1,0 +1,27 @@
+; binary-trees, the Benchmarks Game's, for rs-slight, which has no tuples:
+; a node is a pair of its children, one cell, and a leaf's children are
+; (). Prints the stretch tree's check, each depth's checks summed, and
+; the long-lived tree's.
+
+(defun make (d)
+    (if (== d 0) (cons () ()) (cons (make (- d 1)) (make (- d 1)))))
+
+(defun check (t)
+    (if (nil? (car t)) 1 (+ 1 (+ (check (car t)) (check (cdr t))))))
+
+(defun pow2 (k) (if (== k 0) 1 (* 2 (pow2 (- k 1)))))
+
+; The checks of n trees of depth d, summed.
+(defun trees (n d acc)
+    (if (== n 0) acc (trees (- n 1) d (+ acc (check (make d))))))
+
+(defun depths (d top)
+    (when (<= d top)
+        (print (trees (pow2 (+ (- top d) 4)) d 0))
+        (depths (+ d 2) top)))
+
+(define top (max 6 (car @ARGV)))
+(print (check (make (+ top 1))))
+(define long (make top))
+(depths 4 top)
+(print (check long))

@@ -44,6 +44,14 @@ builds; without swish on PATH, it's left out. In payload, the Schemes,
 Go and tokio pass the list by reference, which the summary marks "not
 copied".
 
+rs-slight is Slight's other implementation, an interpreter in Rust that
+keeps every process on one shared heap and one core (D302). It's a
+checkout of its own, looked for beside this one (../rs-slight) or where
+RS_SLIGHT says; the harness builds it with cargo, under build/, and runs
+NAME-rs.slight from source, as Perl's and Python's are, since the two
+languages differ. Without a checkout, it's left out. It has no virtual
+clock, so it isn't in bank.
+
 The results go to bench/results/, as JSON and as a Markdown summary, named
 for the date and the machine.
 """
@@ -68,10 +76,14 @@ import time
 ROOT  = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BUILD = os.path.join(ROOT, 'build', 'bench')
 
+# rs-slight's checkout, and the interpreter the harness builds from it.
+RS_SLIGHT     = os.path.abspath(os.environ.get('RS_SLIGHT') or os.path.join(os.path.dirname(ROOT), 'rs-slight'))
+RS_SLIGHT_BIN = os.path.join(BUILD, 'rs-slight', 'release', 'slight')
+
 # --- what's run --------------------------------------------------------------
 
-ALL    = ('slight', 'c', 'go', 'erlang', 'node', 'perl', 'python', 'chez')
-ACTORS = ('slight', 'go', 'erlang', 'rust', 'gambit', 'racket', 'swish')
+ALL    = ('slight', 'rs-slight', 'c', 'go', 'erlang', 'node', 'perl', 'python', 'chez')
+ACTORS = ('slight', 'rs-slight', 'go', 'erlang', 'rust', 'gambit', 'racket', 'swish')
 
 Benchmark = collections.namedtuple('Benchmark', 'langs quick full expected')
 
@@ -181,6 +193,7 @@ IMPLS = {
     'slight':    Impl('slight', {}, []),
     'slight-arrays': Impl('slight-arrays', {}, []),
     'slight-mc': Impl('slight-mc', {}, []),
+    'rs-slight': Impl('rs-slight', {}, []),
     'c':         Impl('c', {}, []),
     'go':        Impl('go', {'GOMAXPROCS': '1'}, []),
     'go-mc':     Impl('go', {}, []),
@@ -240,6 +253,7 @@ TOOLS = {
     'slight': (['node', 'clang'], ['clang', '--version']),
     'slight-arrays': (['node', 'clang'], ['clang', '--version']),
     'slight-mc': (['node', 'clang'], ['clang', '--version']),
+    'rs-slight': (['cargo', 'rustc'], ['rustc', '--version']),
     'c':      (['cc'], ['cc', '--version']),
     'go':     (['go'], ['go', 'version']),
     'erlang': (['erl', 'erlc'], ['erl', '-noshell', '-eval',
@@ -255,7 +269,7 @@ TOOLS = {
     'swish':  (['swish', 'swish-build'], ['swish', '--version']),
 }
 
-EXT = {'slight': 'slight', 'slight-arrays': 'slight', 'slight-mc': 'slight', 'c': 'c', 'go': 'go', 'erlang': 'erl', 'node': 'js', 'perl': 'pl', 'python': 'py', 'chez': 'ss',
+EXT = {'slight': 'slight', 'slight-arrays': 'slight', 'slight-mc': 'slight', 'rs-slight': 'slight', 'c': 'c', 'go': 'go', 'erlang': 'erl', 'node': 'js', 'perl': 'pl', 'python': 'py', 'chez': 'ss',
        'rust': 'rs', 'gambit': 'scm', 'racket': 'rkt', 'racket-mc': 'rkt', 'swish': 'ss'}
 
 
@@ -271,6 +285,7 @@ def slight_target():
 
 def source(bench, lang):
     name = (bench.replace('-', '_') if lang == 'erlang' else bench + '-arrays' if lang == 'slight-arrays'
+            else bench + '-rs' if lang == 'rs-slight'
             else bench + '-mc' if lang in ('slight-mc', 'racket-mc') else bench + '-swish' if lang == 'swish' else bench)
     return os.path.join(ROOT, 'bench', bench, name + '.' + EXT[lang])
 
@@ -341,6 +356,8 @@ def run_command(bench, name, arg):
     impl = IMPLS[name]
     if impl.lang in ('slight', 'slight-arrays', 'slight-mc', 'c', 'go', 'rust', 'gambit', 'racket', 'racket-mc', 'swish'):
         return [output_of(bench, impl.lang), arg]
+    if impl.lang == 'rs-slight':
+        return [RS_SLIGHT_BIN, source(bench, 'rs-slight'), '--', arg]
     if impl.lang == 'chez':
         return [CHEZ, '--program', output_of(bench, 'chez'), arg]
     if impl.lang == 'erlang':
@@ -370,7 +387,8 @@ def run_once(cmd, env, timeout):
          tempfile.NamedTemporaryFile(mode='r') as report:
         p     = subprocess.Popen([RUSAGE, report.name] + cmd, stdin=subprocess.DEVNULL, stdout=out, stderr=err,
                                  env=env, cwd=ROOT, start_new_session=True)
-        timer = threading.Timer(timeout, lambda: os.killpg(p.pid, signal.SIGKILL))
+        late  = threading.Event()
+        timer = threading.Timer(timeout, lambda: (late.set(), os.killpg(p.pid, signal.SIGKILL)))
         timer.start()
         status = p.wait()
         timer.cancel()
@@ -382,6 +400,7 @@ def run_once(cmd, env, timeout):
             'cpu':    float(cpu),
             'rss':    int(rss),
             'status': status,
+            'late':   late.is_set(),
             'out':    out.read().decode(errors='replace'),
             'err':    err.read().decode(errors='replace'),
         }
@@ -434,11 +453,11 @@ def slug(text):
     return re.sub(r'[^a-z0-9]+', '-', text).strip('-')
 
 
-# The commit slight was built from, with a + if its code (not the
-# benchmarks or the docs) has changed since.
-def commit():
-    head  = capture(['git', '-C', ROOT, 'rev-parse', '--short', 'HEAD'])
-    dirty = capture(['git', '-C', ROOT, 'status', '--porcelain', '--', 'bin', 'compiler', 'runtime', 'lib'])
+# The commit slight, or rs-slight, was built from, with a + if its code
+# (not the benchmarks or the docs) has changed since.
+def commit(root=ROOT, code=('bin', 'compiler', 'runtime', 'lib')):
+    head  = capture(['git', '-C', root, 'rev-parse', '--short', 'HEAD'])
+    dirty = capture(['git', '-C', root, 'status', '--porcelain', '--', *code])
     return head + ('+' if dirty else '')
 
 
@@ -473,8 +492,14 @@ def main():
             sys.exit('no implementation called ' + n)
 
     found    = {lang: all(shutil.which(c) for c in TOOLS[lang][0]) for lang in TOOLS}
+    if 'rs-slight' in names and not os.path.exists(os.path.join(RS_SLIGHT, 'cli', 'Cargo.toml')):
+        print('no rs-slight checkout at %s, so left out: RS_SLIGHT says where one is' % RS_SLIGHT)
+        names = [n for n in names if n != 'rs-slight']
+        found['rs-slight'] = False
     versions = {lang: capture(TOOLS[lang][1]) for lang in TOOLS if found[lang]}
     versions['slight'] = commit() + ', its runtime built by ' + versions.get('slight', '')
+    if 'rs-slight' in versions:
+        versions['rs-slight'] = commit(RS_SLIGHT, ('src', 'cli', 'lib', 'Cargo.toml', 'Cargo.lock')) + ', built by ' + versions['rs-slight']
     if 'chez' in versions:
         versions['chez'] = 'Chez Scheme ' + versions['chez']
     if 'rust' in versions:
@@ -509,6 +534,14 @@ def main():
     if done.returncode != 0:
         sys.exit('building bench/rusage.c failed:\n' + done.stderr)
     builds = {}
+    if any(n == 'rs-slight' and 'rs-slight' in BENCHMARKS[b].langs for n in names for b in benches):
+        start = time.perf_counter()
+        done  = subprocess.run(['cargo', 'build', '--release', '--locked', '--quiet', '--package', 'slight-cli',
+                                '--manifest-path', os.path.join(RS_SLIGHT, 'Cargo.toml'),
+                                '--target-dir', os.path.join(BUILD, 'rs-slight')], cwd=ROOT, capture_output=True, text=True)
+        if done.returncode != 0:
+            sys.exit('building rs-slight failed:\n' + done.stdout + done.stderr)
+        builds['rs-slight, the interpreter'] = {'seconds': round(time.perf_counter() - start, 3), 'bytes': os.path.getsize(RS_SLIGHT_BIN)}
     for b in benches:
         for lang in sorted({IMPLS[n].lang for n in names if IMPLS[n].lang in BENCHMARKS[b].langs}):
             cmd = build_command(b, lang)
@@ -550,6 +583,8 @@ def main():
         for n, r in checks.items():
             wrong = r['status'] != 0 or lines(r['out']) != expected
             entry['impls'][n] = {'ok': not wrong, 'runs': []}
+            if r['late']:
+                entry['impls'][n]['timeout'] = args.timeout
             if wrong:
                 entry['impls'][n]['error'] = (r['out'] + r['err'])[-2000:]
                 print('%-13s %-10s WRONG: %s' % (b, n, ' '.join(lines(r['out'] + r['err']))[-300:]))
@@ -620,8 +655,9 @@ def one_core(bench, n, impls):
 
 
 # Those whose payload passes its list by reference, copying nothing: Go's
-# slice, tokio's Vec, and the Schemes' processes, which share one heap.
-NOT_COPIED = ('go', 'rust', 'gambit', 'racket', 'swish')
+# slice, tokio's Vec, and rs-slight's and the Schemes' processes, which
+# share one heap.
+NOT_COPIED = ('rs-slight', 'go', 'rust', 'gambit', 'racket', 'swish')
 
 
 def label(bench, n):
@@ -641,7 +677,8 @@ def summary(report):
                 '(see startup: Erlang\'s VM takes about a seventh of a second). CPU is user and system time '
                 'together, which goes past the time taken when more than one core works; memory is the peak '
                 'resident set, in MB. "÷ slight" is the median over slight\'s, so under 1 is faster than slight. '
-                'Go, Erlang and Rust are on one core here, as slight is, and so are Gambit\'s, Racket\'s and Swish\'s '
+                'rs-slight is the interpreter in Rust, its programs run from source. '
+                'Go, Erlang and Rust are on one core here, as slight is, and so are rs-slight\'s, Gambit\'s, Racket\'s and Swish\'s '
                 'threads; their defaults, and Racket\'s places, every core, are in a table of their own, at the end. '
                 '"Not copied" marks a payload that passes its list by reference.', '']
     startup = report['results'].get('startup', {}).get('impls', {})
@@ -660,7 +697,8 @@ def summary(report):
             if n in MC:
                 continue
             if not r['ok'] or not r['runs']:
-                rows.append((float('inf'), '| %s | wrong output or failed | | | | |%s' % (label(b, n), ' |' if extra else '')))
+                why = 'not done in %d s' % r['timeout'] if r.get('timeout') else 'wrong output or failed'
+                rows.append((float('inf'), '| %s | %s | | | | |%s' % (label(b, n), why, ' |' if extra else '')))
                 continue
             wall = statistics.median(x['wall'] for x in r['runs'])
             cpu  = statistics.median(x['cpu'] for x in r['runs'])
@@ -686,6 +724,11 @@ def microseconds(us):
     return '%d µs' % us if us < 1000 else '%.1f ms' % (us / 1e3) if us < 1e6 else '%.2f s' % (us / 1e6)
 
 
+# A wait measured by a clock of whole milliseconds.
+def whole_ms(us):
+    return '< 1 ms' if us < 1000 else '%d ms' % round(us / 1e3)
+
+
 # latency's phases (D238): how long a ping waited, at the median, the 99th
 # percentile and the most, each the median over the runs; one core, then
 # every core.
@@ -696,7 +739,8 @@ def latency_tables(b, entry):
     head = ' | '.join('%s %s' % (phase, stat) for phase, k in PHASES for stat in ('p50', 'p99', 'max')[:k])
     out  = ['## %s %s' % (b, entry['size']), '',
             'How long a ping waited for its answer, from when it was due: idle, then beside a process that never '
-            'waits (busy), then beside one holding a big heap (heap); each the median over the runs (D238).', '']
+            'waits (busy), then beside one holding a big heap (heap); each the median over the runs (D238). '
+            'rs-slight\'s clock counts whole milliseconds, so its waits are good to 1 ms either way.', '']
     for title, names in (('', [n for n in entry['impls'] if n not in MC]), ('Every core:', [n for n in entry['impls'] if n in MC])):
         if not names:
             continue
@@ -707,7 +751,8 @@ def latency_tables(b, entry):
             if not runs:
                 out.append('| %s | wrong output or failed |' % n)
                 continue
-            cells = [microseconds(statistics.median(x[phase][i] for x in runs)) for phase, k in PHASES for i in range(k)]
+            shown = whole_ms if n == 'rs-slight' else microseconds
+            cells = [shown(statistics.median(x[phase][i] for x in runs)) for phase, k in PHASES for i in range(k)]
             out.append('| %s | %s | %s |' % (n, ' | '.join(cells), megabytes(median(r, 'rss'))))
         out.append('')
     return out

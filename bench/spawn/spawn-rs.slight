@@ -1,0 +1,16 @@
+; spawn, for rs-slight: n processes started one after another, each
+; sending its number back and ending; their numbers summed. Each fork's
+; pid is thrown away, so no result is kept.
+
+(defun start (i n me)
+    (when (< i n)
+        (fork (proc/send me i))
+        (start (+ i 1) n me)))
+
+(defun gather (n acc)
+    (if (== n 0) acc (gather (- n 1) (+ acc (proc/recv)))))
+
+(print (proc/run (lambda ()
+    (let n (car @ARGV))
+    (start 0 n (proc/self))
+    (gather n 0))))

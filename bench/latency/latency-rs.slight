@@ -1,0 +1,93 @@
+; latency (D238), for rs-slight: how long a message waits for its turn
+; while other processes work. Ping k is due k ms after the pinger starts;
+; till it's due the pinger yields and looks at the clock again, and its
+; latency is from when it was due to when its answer came. Three phases:
+; idle; busy, beside a process working out fib(30+s) without ever waiting;
+; and heap, beside one holding 100s blocks of 10,000 integers and
+; replacing the oldest 1,000s times, yielding after each. Prints "# phase
+; p50 p99 max n" for each, in microseconds, then fib's result and the
+; heap's checksum.
+;
+; proc/run has a share of 4,096 steps, the one its guide recommends:
+; without a share nothing stops the busy process, and no ping is answered
+; until it ends. Its only clock, io/now, counts whole milliseconds, so
+; each latency is good to 1 ms either way.
+
+(defun now-us () (* 1000 (io/now)))
+
+(defun responder ()
+    (recv
+        ((:ping from) (proc/send from :pong) (responder))
+        (:stop        :stopped)))
+
+(defun pinger (me r t0 k last samples)
+    (let due (+ t0 (* 1000 k)))
+    (cond
+        ((> k last)       (proc/send r :stop) samples)
+        ((< (now-us) due) (proc/yield) (pinger me r t0 k last samples))
+        (#true            (proc/send r (list :ping me)) (answer me r t0 k last samples due))))
+
+; The worker says when it's done, and pings due after that don't count.
+(defun answer (me r t0 k last samples due)
+    (recv
+        ((:done t) (answer me r t0 k (floor (/ (- t t0) 1000)) samples due))
+        (:pong     (pinger me r t0 (+ k 1) last (if (> k last) samples (cons (- (now-us) due) samples))))))
+
+(defun pings (last) (pinger (proc/self) (fork (responder)) (now-us) 1 last ()))
+
+; There's no sort in the library, so a merge sort.
+(defun merge (a b)
+    (cond
+        ((nil? a)            b)
+        ((nil? b)            a)
+        ((< (car b) (car a)) (cons (car b) (merge a (cdr b))))
+        (#true               (cons (car a) (merge (cdr a) b)))))
+
+(defun msort (s n)
+    (if (< n 2)
+        s
+        (do (let h (floor (/ n 2)))
+            (merge (msort (take h s) h) (msort (skip h s) (- n h))))))
+
+(defun report (name samples)
+    (let n (length samples))
+    (let s (msort samples n))
+    (if (== n 0)
+        (print "# " name " 0 0 0 0")
+        (print "# " name " " (nth (floor (/ n 2)) s) " " (nth (floor (/ (* n 99) 100)) s) " " (nth (- n 1) s) " " n)))
+
+(defun fib (n) (if (< n 2) n (+ (fib (- n 1)) (fib (- n 2)))))
+
+(defun busy (p n)
+    (let v (fib n))
+    (proc/send p (list :done (now-us)))
+    v)
+
+; The integers from i to j, made from the end, so no stack is needed.
+(defun block (i j acc)
+    (if (< j i) acc (block i (- j 1) (cons j acc))))
+
+; The newest block first; the oldest goes as each new one comes. Gives
+; the pinger's samples and the checksum.
+(defun churn (p blocks i n size)
+    (if (== i n)
+        (do (proc/send p (list :done (now-us)))
+            (list (proc/join p) (sum (map car blocks))))
+        (do (let b (block (+ 1000000 i) (+ 999999 (+ i size)) ()))
+            (proc/yield)
+            (churn p (cons b (take (- (length blocks) 1) blocks)) (+ i 1) n size))))
+
+(defun heap (k n size)
+    (let blocks (map (lambda (j) (block j (+ j (- size 1)) ())) (range 0 (- k 1) 1)))
+    (churn (fork (pings 1000000000)) blocks 0 n size))
+
+(proc/run (lambda ()
+    (let s (car @ARGV))
+    (report "idle" (proc/join (fork (pings 500))))
+    (let p1 (fork (pings 1000000000)))
+    (let w1 (fork (busy p1 (+ 30 s))))
+    (report "busy" (proc/join p1))
+    (print (proc/join w1))
+    (let h (proc/join (fork (heap (* 100 s) (* 1000 s) 10000))))
+    (report "heap" (car h))
+    (print (cadr h))) 4096)

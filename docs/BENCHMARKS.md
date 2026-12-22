@@ -21,7 +21,8 @@ Ghostscript's `gsc` is first on `PATH`, the harness looks for Gambit's in
 Homebrew's `opt/gambit-scheme`. On Ubuntu, `apt-get install gambc
 racket`, which are older (Gambit 4.9.3 and Racket 8.10, against
 Homebrew's 4.9.8 and 9.x) but run every program. Swish is opt-in, as
-SimPy is: see "Swish" below.
+SimPy is: see "Swish" below. rs-slight, Slight's interpreter in Rust, is
+found in a checkout beside this one: see "rs-slight" below.
 
 ## What's measured
 
@@ -151,9 +152,9 @@ itself (or, for `n-body`, against C's).
   waits in all in ms, and how many waited. C's is an event list, not a
   process for each customer: the floor under any simulation engine.
 
-The sequential ones are in all eight languages, the actor ones in slight,
-Go, Erlang and Rust (D224), and Gambit, Racket and Swish (D293), `startup`
-in all twelve, and `bank` in slight, C and Python with SimPy. Rust's are on
+The sequential ones are in all eight languages and rs-slight (D302), the
+actor ones in slight, rs-slight, Go, Erlang and Rust (D224), and Gambit, Racket and Swish (D293), `startup`
+in all thirteen, and `bank` in slight, C and Python with SimPy. Rust's are on
 tokio, each process a task, its mailbox an unbounded channel
 (`tokio::sync::mpsc`); a task waiting in `idle-memory` holds a channel
 of its own, as a process holds its mailbox.
@@ -252,6 +253,31 @@ change, hash tables, bignums, regular expressions) aren't here.
   cloud machine's x86-64 numbers are noisy, but fine for ratios. Its
   Erlang is Ubuntu's, OTP 25; the M2 Max's is Homebrew's, OTP 29, and
   shows the same gap to slight in `ping-pong` (D293).
+
+### rs-slight
+
+rs-slight is Slight's other implementation (D302): an interpreter in
+Rust, all of whose processes share one heap, on one core. The harness
+looks for its checkout at `../rs-slight`, or where `RS_SLIGHT` says,
+builds it with cargo as its `Cargo.toml` has it (`opt-level = "s"`, for
+size), under `build/bench/`, and leaves it out if there isn't one. Its
+programs are `NAME-rs.slight`, run from source, as Perl's and Python's
+are. The two languages have grown apart, so they aren't slight's
+programs, but they do the same work:
+
+- **Numbers** are one type, so `/` stands for `div` where the division is
+  exact. An integer past 31 bits, and any fraction, is a float in a cell.
+- **`binary-trees`'** node is a pair, one cell; there are no tuples.
+  **`n-body`'s** body is a record, and its `match`es take one value at a
+  time, so that no list is made only to be matched.
+- **The actor programs** run in `proc/run` with no share of steps, its
+  default: a process gives way only when it sends, receives or yields.
+  `latency` alone gives a share, the 4,096 its guide recommends, since
+  without one the busy process would answer no ping till it ended.
+- **`latency`'s clock** counts whole milliseconds, the only one rs-slight
+  has, so its waits are good to 1 ms either way.
+- **`payload`** is marked "not copied": the processes share a heap.
+- **`bank`** is left out: rs-slight has no virtual clock.
 
 ### Swish
 
